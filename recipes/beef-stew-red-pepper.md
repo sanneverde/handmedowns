@@ -33,4 +33,4 @@ Van restaurant Gouverneur de Rouville.
 2. Laat het vlees op laag vuur met de deksel schuin op de pan in 2 uur gaar worden. Roer af en toe.
 3. Snipper intussen 2 uien zo fijn mogelijk en snijd de rode pepers zo klein mogelijk (verwijder eerst de zaadlijsten als je het minder pittig wilt). Meng de ui met de peper, de rodewijnazijn en de suiker en zet afgedekt weg.
 4. Breng de stoofpot op smaak met ketjap, peper en zout. Snipper de laatste ui fijn en doe die met de paprika bij de stoofpot. Laat nog even doorwarmen.
-5. Serveer met zilvervliesrijst en het pepermengsel.
+5. Serveer met rijst en het pepermengsel.

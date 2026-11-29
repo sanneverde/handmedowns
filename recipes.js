@@ -158,7 +158,7 @@ window.RECIPES = [
    "Laat het vlees op laag vuur met de deksel schuin op de pan in 2 uur gaar worden. Roer af en toe.",
    "Snipper intussen 2 uien zo fijn mogelijk en snijd de rode pepers zo klein mogelijk (verwijder eerst de zaadlijsten als je het minder pittig wilt). Meng de ui met de peper, de rodewijnazijn en de suiker en zet afgedekt weg.",
    "Breng de stoofpot op smaak met ketjap, peper en zout. Snipper de laatste ui fijn en doe die met de paprika bij de stoofpot. Laat nog even doorwarmen.",
-   "Serveer met zilvervliesrijst en het pepermengsel."
+   "Serveer met rijst en het pepermengsel."
   ],
   "extra": []
  },
@@ -408,6 +408,135 @@ window.RECIPES = [
    "Verwarm intussen de naan in de oven.",
    "Besmeer de naan met hummus en pesto.",
    "Verdeel de groenten en de parmaham over de naan. Verkruimel de feta erover en maak af met rucola."
+  ],
+  "extra": []
+ },
+ {
+  "slug": "orzo-met-kip-en-spinazie",
+  "title": "Orzo met kip en spinazie",
+  "category": "Hoofdgerecht",
+  "servings": 3,
+  "time": "",
+  "kcal": "",
+  "by": "Tony & Richard",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "orzo",
+   "pasta",
+   "kip",
+   "spinazie",
+   "eenpansgerecht"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "Voor de kip",
+    "items": [
+     {
+      "text": "scheutje zonnebloemolie"
+     },
+     {
+      "text": "300 g kipfilet, in blokjes",
+      "qty": 300.0,
+      "rest": " g kipfilet, in blokjes"
+     },
+     {
+      "text": "1 tl kipkruiden",
+      "qty": 1.0,
+      "rest": " tl kipkruiden"
+     },
+     {
+      "text": "1 tl paprikapoeder",
+      "qty": 1.0,
+      "rest": " tl paprikapoeder"
+     },
+     {
+      "text": "zout en zwarte peper"
+     }
+    ]
+   },
+   {
+    "heading": "Voor de orzo",
+    "items": [
+     {
+      "text": "eventueel extra scheutje zonnebloemolie"
+     },
+     {
+      "text": "1 ui, gesnipperd",
+      "qty": 1.0,
+      "rest": " ui, gesnipperd"
+     },
+     {
+      "text": "3 teentjes knoflook, fijngehakt",
+      "qty": 3.0,
+      "rest": " teentjes knoflook, fijngehakt"
+     },
+     {
+      "text": "50 g zongedroogde tomaten, in reepjes",
+      "qty": 50.0,
+      "rest": " g zongedroogde tomaten, in reepjes"
+     },
+     {
+      "text": "1 tl Italiaanse kruiden",
+      "qty": 1.0,
+      "rest": " tl Italiaanse kruiden"
+     },
+     {
+      "text": "snufje cayennepeper (als je van pit houdt)"
+     },
+     {
+      "text": "300 g orzo",
+      "qty": 300.0,
+      "rest": " g orzo"
+     },
+     {
+      "text": "1 liter heet water",
+      "qty": 1.0,
+      "rest": " liter heet water"
+     },
+     {
+      "text": "1 blokje groente- of kippenbouillon",
+      "qty": 1.0,
+      "rest": " blokje groente- of kippenbouillon"
+     },
+     {
+      "text": "100 ml slagroom of kookroom",
+      "qty": 100.0,
+      "rest": " ml slagroom of kookroom"
+     },
+     {
+      "text": "100–150 g verse spinazie",
+      "qty": 100.0,
+      "qty_max": 150.0,
+      "rest": " g verse spinazie"
+     },
+     {
+      "text": "1 tl dijonmosterd",
+      "qty": 1.0,
+      "rest": " tl dijonmosterd"
+     },
+     {
+      "text": "50 g geraspte Parmezaanse kaas",
+      "qty": 50.0,
+      "rest": " g geraspte Parmezaanse kaas"
+     },
+     {
+      "text": "verse koriander, gehakt"
+     },
+     {
+      "text": "zout en zwarte peper"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Meng de kip met de kipkruiden, het paprikapoeder en wat zout en peper. Verhit de zonnebloemolie in een grote hapjespan en bak de kip in 5–6 min. rondom goudbruin en gaar. Haal de kip uit de pan.",
+   "Doe zo nodig nog een scheutje olie in dezelfde pan en fruit de ui 3 min. Bak de knoflook, zongedroogde tomaten, Italiaanse kruiden en eventueel de cayennepeper 1 min. mee.",
+   "Voeg de orzo toe en bak 1 min. mee. Los het bouillonblokje op in het hete water en giet het erbij. Laat de orzo 10–12 min. zachtjes koken tot hij gaar is en het meeste vocht is opgenomen. Roer regelmatig zodat niets aanbakt.",
+   "Roer de room, mosterd en Parmezaanse kaas erdoor. Schep de spinazie erdoor en laat slinken. Doe de kip terug in de pan, laat nog even doorwarmen en breng op smaak met zout en peper.",
+   "Bestrooi met de koriander en serveer."
   ],
   "extra": []
  },
