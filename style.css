@@ -441,14 +441,14 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 
 .page.title-page { container-type: inline-size; justify-content: flex-end; }
 .title-photo {
-  flex: 1 1 0;
-  min-height: 220px;
+  flex: none;
   width: 100%;
-  margin-bottom: clamp(20px, 3vw, 32px);
+  aspect-ratio: 4 / 3;      /* the photo's own shape, so nobody at the table is cut off */
+  margin-bottom: auto;      /* photo at the top, title at the bottom of the page */
   border-radius: 6px;
   object-fit: cover;
-  object-position: 50% 40%;
 }
+.title-photo + .book-title { margin-top: clamp(20px, 3vw, 32px); }
 .book-title {
   margin: 0;
   font-size: clamp(52px, 19cqi, 140px);
@@ -560,7 +560,6 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
   .page.cook-page { padding-bottom: var(--page-pad); }
-  .title-photo { flex: none; height: clamp(220px, 60vw, 380px); }
   .dish-photo.on-left { display: block; }
   .dish-photo.on-right { display: none; }
   .page.chapter-contents { padding-top: var(--page-pad); }
