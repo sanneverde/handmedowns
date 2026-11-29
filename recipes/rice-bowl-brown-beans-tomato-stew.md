@@ -2,8 +2,8 @@
 title: Rijstbowl met bruine bonen-tomatenstoof
 category: Hoofdgerecht
 servings: 4
-time:
-kcal:
+time: 35 min
+kcal: 720
 by: Laura
 photo:
 image: images/rijstbowl.jpg
