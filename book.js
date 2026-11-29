@@ -31,7 +31,7 @@
     'Tony & Richard': 'images/tony-richard.jpg',
     Annabelle: 'images/annabelle.jpg',
     'Ronald & Cis': 'images/ronald-cis.jpg',
-    Iris: '',
+    Iris: 'images/iris.jpg',
     Marit: 'images/marit.jpg',
   };
 
