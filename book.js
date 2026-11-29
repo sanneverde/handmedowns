@@ -153,7 +153,7 @@
   function titlePage() {
     return `
       <h1 class="book-title">hand me downs</h1>
-      <p class="book-text">Lievelingsgerechten van lievelingsmensen.</p>`;
+      <p class="book-text">Tafelen met lievelingsgerechten van lievelingsmensen.</p>`;
   }
 
   function cooksPage() {
