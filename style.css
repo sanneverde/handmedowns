@@ -23,6 +23,9 @@
   --sans: 'Bricolage Grotesque', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --display: 'Bagel Fat One', 'Bricolage Grotesque', ui-rounded, system-ui, sans-serif;
+  --cover: #176B37;          /* deep green, after the type poster */
+  --cover-text: #E9F056;     /* Wasabi: 5.3:1 on --cover */
   --page-pad: clamp(22px, 4vw, 56px);
   --chapters-height: 76px;
   color-scheme: light;
@@ -272,19 +275,30 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   color: var(--muted);
 }
 
-.origin {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 16px;
-  margin-top: 22px;
-  padding: 10px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
 .label { font-size: 12px; color: var(--muted); }
-.origin .name { font-size: 18px; font-weight: 600; }
+
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: var(--base);
+  color: var(--on-base);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-base) 25%, transparent);
+  font-size: 20px;
+  font-weight: 800;
+}
 
 .intro { margin-top: 20px; color: var(--ink-2); }
 .intro p, .prose p { margin: 0 0 0.8em; }
@@ -406,40 +420,41 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   text-align: right;
 }
 
-/* ---------- Home: title page and table of contents ---------- */
+/* ---------- Home: the cover ---------- */
 
-.book-title {
-  margin: 0;
-  font-size: clamp(56px, 7.6vw, 112px);
-  line-height: 0.86;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-}
-.subtitle { margin: 20px 0 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--ink-2); }
+.book.is-cover { grid-template-columns: 1fr; }
+.book.is-cover .page.right { display: none; }
 
-.toc-title {
-  margin: 0;
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1;
-}
-
-.search { display: block; margin: 22px 0 8px; }
-.search .label { display: block; margin-bottom: 6px; }
-.search input {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 14px;
-  border: 1.5px solid var(--rule-strong);
+.page.cover {
+  container-type: inline-size;
   border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
+  background: var(--cover);
+  background-image: none;
+  color: var(--cover-text);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: clamp(20px, 3vw, 36px);
 }
-.search input::placeholder { color: var(--muted); }
+.cover-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 13.5cqi, 200px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cover-text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 600;
+  line-height: 1.45;
+}
 
-.toc-page .tag { margin: 26px 0 4px; }
+/* ---------- Table of contents (chapter pages) ---------- */
+
 .toc { list-style: none; margin: 0; padding: 0; }
 .toc li + li { border-top: 1px dashed var(--rule-strong); }
 .toc a {
@@ -513,6 +528,7 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
     border-top: 1px solid var(--rule-strong);
   }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
+  .page.cover { min-height: 68vh; border-radius: 10px; }
   .page.chapter-contents { padding-top: var(--page-pad); }
   .page.chapter-contents::before { display: none; }
 
@@ -542,7 +558,7 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
 
 @media print {
   body { background: #fff; padding: 0; font-size: 11pt; }
-  .arrow, .chapters, .servings button, .search { display: none !important; }
+  .arrow, .chapters, .servings button { display: none !important; }
   .desk { display: block; padding: 0; min-height: 0; }
   .book { box-shadow: none; grid-template-columns: 1fr 1fr; gap: 10mm; max-width: none; }
   .page { min-height: 0; padding: 0; background: none !important; }

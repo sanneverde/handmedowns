@@ -4,8 +4,8 @@ category: Hoofdgerecht
 servings: 4
 time: 25 min
 kcal: 800
-from:
-year:
+by: San
+photo:
 tags: curry, kip, linzen, doordeweeks
 note:
 ---

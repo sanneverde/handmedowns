@@ -9,8 +9,9 @@ category: Hoofdgerecht
 servings: 4
 time: 30 min
 kcal:
-from: Oma Jo
-year: 1987
+# by: who the recipe is from. photo: path to a square photo, e.g. images/oma-jo.jpg
+by: Oma Jo
+photo:
 tags: stoof, winter
 note: een handgeschreven krabbel in de kantlijn
 ---

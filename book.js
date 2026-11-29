@@ -1,6 +1,6 @@
 /* Hand me downs · the book
    The book is a linear sequence of spreads ("views"):
-     home (title page + table of contents)
+     home (a cover the size of the open book)
      → for each category: its chapter opening (title page + list of its recipes),
        followed by its recipes (left: ingredients, right: steps)
      → recipes without a known category, if any. */
@@ -37,7 +37,6 @@
   }
   views.forEach((v, i) => { v.pos = i; });
   const chapterOf = (c) => views.find((v) => v.kind === 'chapter' && v.category === c);
-  const recipesInBook = views.filter((v) => v.kind === 'recipe').map((v) => v.recipe);
 
   const $left = document.getElementById('left');
   const $right = document.getElementById('right');
@@ -49,7 +48,6 @@
   let current = null;
   let turning = false;
   let queued = null;
-  let query = '';
   const servingsBySlug = {};  // slug -> chosen number of servings
   const checkedBySlug = {};   // slug -> Set of checked item keys
 
@@ -57,7 +55,6 @@
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const stripTags = (s) => String(s ?? '').replace(/<[^>]*>/g, '');
   const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // Format an amount: whole numbers from 10 up, kitchen fractions below.
@@ -122,58 +119,21 @@
     e.preventDefault();
   }, { passive: false });
 
-  /* ---------- home: title page and table of contents ---------- */
+  /* ---------- home: the cover ---------- */
 
-  function titlePage() {
+  function coverPage() {
     return `
-      <h1 class="book-title">Hand me downs</h1>
-      <p class="subtitle">Recepten om door te geven.</p>`;
-  }
-
-  function searchText(r) {
-    const ingredients = r.ingredients.flatMap((g) => g.items.map((i) => stripTags(i.text)));
-    return [r.title, r.category, r.from, ...r.tags, ...ingredients].join(' ').toLowerCase();
+      <h1 class="cover-title">hand me downs</h1>
+      <p class="cover-text">Een verzameling van wat vrienden en familie het liefst maken. Recepten om door te geven.</p>`;
   }
 
   // `number` (optional) shows the recipe's place within its chapter.
   function recipeLink(r, number) {
-    const sub = [r.time, r.from && `van ${r.from}`].filter(Boolean).map(esc).join(' · ');
+    const sub = [r.time, r.by && `by ${r.by}`].filter(Boolean).map(esc).join(' · ');
     const text = `${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}`;
     return number
       ? `<li><a href="#/${esc(r.slug)}" class="numbered"><span class="num">${number}</span><span>${text}</span></a></li>`
       : `<li><a href="#/${esc(r.slug)}">${text}</a></li>`;
-  }
-
-  function tocList() {
-    if (!allRecipes.length) {
-      return `<p class="empty">Nog geen recepten. Zet een <code>.md</code>-bestand in <code>recipes/</code> en draai <code>python3 build.py</code>.</p>`;
-    }
-    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = recipesInBook.filter((r) => words.every((w) => searchText(r).includes(w)));
-    if (!hits.length) return `<p class="empty">Niets gevonden voor “${esc(query)}”.</p>`;
-
-    let html = '';
-    let group;
-    for (const r of hits) {
-      if (r.category !== group) {
-        if (group !== undefined) html += '</ol>';
-        group = r.category;
-        const c = categoryOf(group);
-        html += c
-          ? `<a class="tag" data-category="${c.id}" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a><ol class="toc">`
-          : `<p class="tag">${esc(group)}</p><ol class="toc">`;
-      }
-      html += recipeLink(r);
-    }
-    return html + '</ol>';
-  }
-
-  function tocPage() {
-    return `
-      <h2 class="toc-title">Inhoud</h2>
-      ${allRecipes.length > 1 ? `<label class="search"><span class="label">Zoek op naam of ingrediënt</span>
-        <input type="search" data-search value="${esc(query)}" placeholder="bijv. linzen" autocomplete="off"></label>` : ''}
-      <div data-toc>${tocList()}</div>`;
   }
 
   /* ---------- chapter opening ---------- */
@@ -220,9 +180,11 @@
   function recipeLeft(r, c) {
     const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
-    const origin = r.from
-      ? `<div class="origin"><span class="label">Uit de keuken van</span><span class="name">${esc(r.from)}${r.year ? ' · ' + esc(r.year) : ''}</span></div>`
-      : '';
+    // A round photo of whoever the recipe is from; their initial until a photo is added.
+    const avatar = r.photo
+      ? `<img class="avatar" src="${esc(r.photo)}" alt="">`
+      : `<span class="avatar" aria-hidden="true">${esc(r.by.trim().charAt(0).toUpperCase())}</span>`;
+    const byline = r.by ? `<p class="byline">${avatar}<span>by ${esc(r.by)}</span></p>` : '';
     const tag = c
       ? `<a class="tag" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a>`
       : `<p class="tag">${esc(r.category)}</p>`;
@@ -230,7 +192,7 @@
       ${tag}
       <h1 class="title">${esc(r.title)}</h1>
       ${meta ? `<ul class="meta">${meta}</ul>` : ''}
-      ${origin}
+      ${byline}
       ${r.intro ? `<div class="intro">${r.intro}</div>` : ''}
       ${r.ingredients.length ? `<div class="heading-row"><h2 class="section-label">Ingrediënten</h2>${servingsStepper(r)}</div>
       <div data-ingredients>${ingredientList(r)}</div>` : ''}`;
@@ -251,7 +213,7 @@
 
   function buildSpread(v) {
     if (v.kind === 'home') {
-      return { left: titlePage(), right: tocPage(), leftClass: 'title-page', rightClass: 'toc-page' };
+      return { left: coverPage(), right: '', leftClass: 'cover', rightClass: '' };
     }
     if (v.kind === 'chapter') {
       return {
@@ -285,6 +247,7 @@
   }
 
   function render(v) {
+    $book.classList.toggle('is-cover', v.kind === 'home');
     const s = buildSpread(v);
     setPage($left, s.left, s.leftClass, v.category);
     setPage($right, s.right, s.rightClass, v.category);
@@ -311,7 +274,8 @@
 
     if (reducedMotion.matches) { render(v); return; }
 
-    if (!spreadMode.matches) {
+    // On narrow screens, and when the cover opens or closes, slide instead of turning a leaf.
+    if (!spreadMode.matches || v.kind === 'home' || current.kind === 'home') {
       render(v);
       $book.animate(
         [{ opacity: 0, transform: `translateX(${forward ? 28 : -28}px)` }, { opacity: 1, transform: 'none' }],
@@ -393,13 +357,6 @@
       if (set.has(key)) set.delete(key); else set.add(key);
       item.setAttribute('aria-pressed', String(set.has(key)));
     }
-  });
-
-  document.addEventListener('input', (e) => {
-    if (!e.target.matches('[data-search]')) return;
-    query = e.target.value;
-    const toc = $right.querySelector('[data-toc]');
-    if (toc) toc.innerHTML = tocList();
   });
 
   document.addEventListener('keydown', (e) => {
