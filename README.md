@@ -14,7 +14,7 @@
 ## Adding or editing a recipe
 
 1. Copy `recipes/_template.md` to `recipes/<some-name>.md`. Any file name works; files starting with `_` are ignored.
-2. Fill in the front matter (`title`, `category`, `servings`, `time`, `kcal`, `by`, `photo`, `tags`, `note`) and the sections `## Ingredients` and `## Steps`. Any other section you add (for example `## Tips`) is shown on the right-hand page under its own heading. Field values and text appear on the site, so write those in Dutch.
+2. Fill in the front matter (`title`, `category`, `servings`, `time`, `kcal`, `by`, `photo`, `image`, `tags`, `note`) and the sections `## Ingredients` and `## Steps`. Any other section you add (for example `## Tips`) is shown on the right-hand page under its own heading. Field values and text appear on the site, so write those in Dutch.
 3. Run the build:
 
    ```sh
@@ -30,6 +30,7 @@ The build uses only Python's standard library and writes everything into `recipe
 - Ingredient lines that start with an amount (`300 g …`, `½ bosje …`, `2-3 tenen …`) are scaled when the number of servings changes. Lines without an amount ("zout en peper") stay as they are.
 - `### Heading` inside `## Ingredients` starts an ingredient group (for example "Voor de saus").
 - `by` is shown as "van …" under the title, with a small round photo. Photos of the cooks are listed once in `PHOTOS` at the top of `book.js` (San, Margot and Vera are there), so their recipes only need `by: San`. Everyone in `PHOTOS` appears on the home page, even before they have a recipe. For someone else, put a square image in `images/` and either add them to `PHOTOS` or set `photo: images/name.jpg` in the recipe. Without a photo, a circle with their initial is shown.
+- `image` is a photo of the dish (put it in `images/`; landscape works best). It appears at the top of the right page, or above the title on phones.
 - `tags` are not shown on the page.
 - `category` must be one of Lunch, Voorgerecht, Hoofdgerecht, Dessert or Borrel (see `CATEGORIES` in `book.js`; the colours are at the top of `style.css`). Recipes are sorted in that order and then alphabetically. The URL slug is made from the title.
 

@@ -9,6 +9,7 @@ window.RECIPES = [
   "kcal": "",
   "by": "Margot",
   "photo": "",
+  "image": "",
   "tags": [
    "pasta",
    "tomaat",
@@ -95,6 +96,7 @@ window.RECIPES = [
   "kcal": "800",
   "by": "San",
   "photo": "",
+  "image": "",
   "tags": [
    "curry",
    "kip",

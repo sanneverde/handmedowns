@@ -410,6 +410,16 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .prose h4 { margin: 1em 0 0.3em; font-size: 16px; }
 .prose blockquote { margin: 0 0 0.8em; padding-left: 14px; border-left: 3px solid var(--base); font-style: italic; }
 
+.dish-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+.dish-photo.on-left { display: none; }
+
 .note {
   align-self: flex-end;
   max-width: 22ch;
@@ -547,6 +557,8 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
   .page.cook-page { padding-bottom: var(--page-pad); }
   .title-photo { flex: none; height: clamp(220px, 60vw, 380px); }
+  .dish-photo.on-left { display: block; }
+  .dish-photo.on-right { display: none; }
   .page.chapter-contents { padding-top: var(--page-pad); }
   .page.chapter-contents::before { display: none; }
 

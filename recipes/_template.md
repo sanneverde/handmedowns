@@ -13,6 +13,8 @@ kcal:
 # (not needed for people listed in PHOTOS in book.js, like San)
 by: Oma Jo
 photo:
+# image: a photo of the dish, e.g. images/stoofpot.jpg (landscape works best)
+image:
 tags: stoof, winter
 note: een handgeschreven krabbel in de kantlijn
 ---

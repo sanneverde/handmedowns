@@ -237,6 +237,11 @@
     </div>`;
   }
 
+  // A photo of the dish: at the top of the right page in a spread, above the title on phones.
+  function dishPhoto(r, where) {
+    return r.image ? `<img class="dish-photo ${where}" src="${esc(r.image)}" alt="${esc(r.title)}">` : '';
+  }
+
   function recipeLeft(r, c) {
     const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
@@ -249,6 +254,7 @@
       ? `<a class="tag" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a>`
       : `<p class="tag">${esc(r.category)}</p>`;
     return `
+      ${dishPhoto(r, 'on-left')}
       ${tag}
       <h1 class="title">${esc(r.title)}</h1>
       ${meta ? `<ul class="meta">${meta}</ul>` : ''}
@@ -264,6 +270,7 @@
       `<li><button type="button" class="step" data-check="s${i}" aria-pressed="${checked.has('s' + i)}"><span class="num">${i + 1}</span><span>${s}</span></button></li>`).join('');
     const extra = r.extra.map((e) => `<h2 class="section-label">${e.heading}</h2><div class="prose">${e.html}</div>`).join('');
     return `
+      ${dishPhoto(r, 'on-right')}
       ${steps ? `<h2 class="section-label">Bereiding</h2><ol class="steps">${steps}</ol>` : ''}
       ${extra}
       ${r.note ? `<p class="note">← ${r.note}</p>` : ''}`;
