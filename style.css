@@ -300,7 +300,10 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   font-weight: 700;
 }
 .avatar.medium, .avatar.large { background: var(--base); color: var(--on-base); }
-.avatar.medium { width: 56px; height: 56px; font-size: 22px; }
+.avatar.medium { width: 48px; height: 48px; font-size: 20px; }
+.avatar.pair { font-size: 0.72em; letter-spacing: -0.04em; }
+.avatar.medium.pair { font-size: 15px; }
+.avatar.large.pair { font-size: 64px; }
 .avatar.large { width: min(60cqi, 280px); height: min(60cqi, 280px); font-size: 96px; }
 
 .intro { margin-top: 20px; color: var(--ink-2); }
@@ -466,9 +469,9 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .cooks a {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   min-height: 44px;
-  padding: 14px 0;
+  padding: 10px 0;
   color: var(--ink);
   text-decoration: none;
 }

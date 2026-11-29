@@ -20,12 +20,19 @@
     { id: 'drinks', name: 'Borrel', label: 'Borrel', slug: 'borrel' },
   ];
 
-  // Photos of the cooks, by the name used in `by:`. Everyone here is listed on the
-  // home page, even before they have a recipe. A recipe's own `photo:` field overrides this.
-  const PHOTOS = {
+  // The cooks, by the name used in a recipe's `by:`, with their photo ('' = none yet,
+  // their initials are shown instead). Everyone here is listed on the home page, even
+  // before they have a recipe. A recipe's own `photo:` field overrides the photo.
+  const COOKS = {
     San: 'images/san.jpg',
     Margot: 'images/margot.jpg',
     Vera: 'images/vera.jpg',
+    Laura: '',
+    'Tony & Richard': '',
+    Annabelle: '',
+    'Ronald & Cis': '',
+    Iris: '',
+    Marit: '',
   };
 
   const categoryOf = (name) => {
@@ -48,11 +55,11 @@
   views.forEach((v, i) => { v.pos = i; });
   const chapterOf = (c) => views.find((v) => v.kind === 'chapter' && v.category === c);
 
-  // The cooks: everyone in PHOTOS or named in a recipe's `by:`, alphabetically.
+  // The cooks: everyone in COOKS or named in a recipe's `by:`, alphabetically.
   const slugify = (text) => String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const cookName = (r) => String(r.by || '').trim();
-  const cookViews = [...new Set([...Object.keys(PHOTOS), ...allRecipes.map(cookName).filter(Boolean)])]
+  const cookViews = [...new Set([...Object.keys(COOKS), ...allRecipes.map(cookName).filter(Boolean)])]
     .sort((a, b) => a.localeCompare(b, 'nl'))
     .map((name) => ({ kind: 'cook', name, slug: slugify(name), category: null, pos: 0.5 }));
   const cookOf = (name) => cookViews.find((v) => v.name === name);
@@ -144,10 +151,11 @@
 
   // A cook's photo (a recipe's own `photo:` wins), or a circle with their initial.
   function avatar(name, photo, extraClass = '') {
-    const src = photo || PHOTOS[name];
-    return src
-      ? `<img class="avatar ${extraClass}" src="${esc(src)}" alt="">`
-      : `<span class="avatar ${extraClass}" aria-hidden="true">${esc(name.charAt(0).toUpperCase())}</span>`;
+    const src = photo || COOKS[name];
+    if (src) return `<img class="avatar ${extraClass}" src="${esc(src)}" alt="">`;
+    // "Tony & Richard" -> "T&R"
+    const initials = name.split('&').map((part) => part.trim().charAt(0).toUpperCase()).join('&');
+    return `<span class="avatar ${extraClass}${initials.length > 1 ? ' pair' : ''}" aria-hidden="true">${esc(initials)}</span>`;
   }
 
   function titlePage() {
