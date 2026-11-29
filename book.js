@@ -33,7 +33,7 @@
     'Ronald & Cis': 'images/ronald-cis.jpg',
     Iris: 'images/iris.jpg',
     Marit: 'images/marit.jpg',
-    Jorien: '',
+    Jorien: 'images/jorien.jpg',
   };
 
   const categoryOf = (name) => {
