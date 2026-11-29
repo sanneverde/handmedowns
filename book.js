@@ -84,6 +84,8 @@
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DIE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></svg>';
+  const isMain = (v) => v.kind === 'recipe' && v.category && v.category.id === 'main';
   const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // Format an amount: whole numbers from 10 up, kitchen fractions below.
@@ -162,7 +164,10 @@
 
   function titlePage() {
     return `
-      <img class="title-photo" src="images/long-table.jpg" alt="Een lange gedekte tafel met bloemen, wijn en lichtjes">
+      <div class="title-photo">
+        <img src="images/long-table.jpg" alt="Een lange gedekte tafel met bloemen, wijn en lichtjes">
+        ${views.some(isMain) ? `<button type="button" class="random-main" data-category="main" data-random-main aria-label="Verras me met een willekeurig hoofdgerecht">${DIE_ICON}<span>Verrassing</span></button>` : ''}
+      </div>
       <h1 class="book-title">hand me downs</h1>
       <p class="book-text">Tafelen met lievelingsgerechten van lievelingsmensen.</p>`;
   }
@@ -460,6 +465,13 @@
     updateWakeLock();   // some browsers only grant the lock after a tap
     const nav = e.target.closest('[data-go]');
     if (nav) { step(nav.dataset.go === 'next' ? 1 : -1); return; }
+
+    // "Verrassing": open a random main course
+    if (e.target.closest('[data-random-main]')) {
+      const mains = views.filter(isMain);
+      goTo(mains[Math.floor(Math.random() * mains.length)]);
+      return;
+    }
 
     if (current.kind !== 'recipe') return;
     const r = current.recipe;
