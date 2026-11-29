@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hand-Me-Downs · recepten om door te geven</title>
+<meta name="theme-color" content="#E2D3B9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="desk">
+  <button class="arrow" type="button" data-go="prev" aria-label="Vorige pagina">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+
+  <div class="book" id="book">
+    <a class="ribbon" href="#inhoud" aria-label="Naar de inhoudsopgave"><span>Inhoud</span></a>
+    <section class="page left" id="left"></section>
+    <section class="page right" id="right"></section>
+  </div>
+
+  <button class="arrow" type="button" data-go="next" aria-label="Volgende pagina">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</main>
+
+<nav class="bottom-bar" aria-label="Bladeren">
+  <button type="button" data-go="prev">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <span>Vorige</span>
+  </button>
+  <a href="#inhoud">Inhoud</a>
+  <button type="button" data-go="next">
+    <span>Volgende</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</nav>
+
+<script src="recipes.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

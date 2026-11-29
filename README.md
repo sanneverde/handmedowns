@@ -1,1 +1,41 @@
 # handmedowns
+
+**Hand-Me-Downs** is a recipe archive that looks like an open recipe book. The site's text is in Dutch.
+
+- On desktop and in landscape on a tablet you see a two-page spread. The left page has the title, intro and ingredients; the right page has the method, tips and a handwritten note. Pages turn with an animation.
+- On phones and in portrait on a tablet you see one page at a time. A bar at the bottom lets you go back, forward or to the table of contents ("Inhoud"), and you can also swipe.
+- The first spread is a title page and a table of contents with search (by name, tag or ingredient).
+- You can tap ingredients and steps to tick them off while cooking. The − / + buttons change the number of servings and scale the amounts.
+- Every recipe has its own link (`index.html#/<slug>`) and can be printed.
+
+## Adding or editing a recipe
+
+1. Copy `recipes/_template.md` to `recipes/<some-name>.md`. Any file name works; files starting with `_` are ignored.
+2. Fill in the front matter (`title`, `category`, `servings`, `time`, `kcal`, `from`, `year`, `source`, `source_url`, `equipment`, `tags`, `note`) and the sections `## Ingredients` and `## Steps`. Any other section (`## Tips`, …) is shown on the right-hand page under its own heading. Field values and text appear on the site, so write those in Dutch.
+3. Run the build:
+
+   ```sh
+   python3 build.py
+   ```
+
+4. Open `index.html` in a browser, or reload it.
+
+The build uses only Python's standard library and writes everything into `recipes.js`. Because the recipes are a plain script file, the site also works when you open it straight from disk (`file://`), and you can host it anywhere static, such as GitHub Pages. Remember to commit `recipes.js` after building.
+
+### Recipe format notes
+
+- Ingredient lines that start with an amount (`300 g …`, `½ bosje …`, `2-3 tenen …`) are scaled when the number of servings changes. Lines without an amount ("zout en peper") stay as they are.
+- `### Heading` inside `## Ingredients` starts an ingredient group (for example "Voor de saus").
+- If you fill in `from`, the page shows "Uit de keuken van …". Otherwise it shows `source`, linked to `source_url`.
+- Recipes are sorted by category (Ontbijt → Lunch → … → Hoofdgerecht → … → Dessert; the list is `CATEGORY_ORDER` in `book.js`) and then alphabetically. The URL slug is made from the title.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | the page |
+| `style.css` | styling (colours and fonts from the "Hand-Me-Downs" mood board) |
+| `book.js` | the book: rendering, page turning, search, serving scaling |
+| `build.py` | turns `recipes/*.md` into `recipes.js` |
+| `recipes/` | the recipes, one Markdown file each |
+| `recipes.js` | generated; don't edit by hand |
