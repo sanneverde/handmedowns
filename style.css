@@ -28,9 +28,9 @@
   color-scheme: light;
 }
 
-/* Lunch: Orange Topaze */
+/* Lunch: Orange Topaze, toned down a little (#F0683F) */
 [data-category="lunch"] {
-  --base: #FF5C34; --on-base: #3D0F04;
+  --base: #F0683F; --on-base: #3D0F04;
   --paper: #FFEAE2; --ink: #401206; --ink-2: #561A0A; --muted: #7A2E18;
   --rule: #F9CDBD; --rule-strong: #F0A88F;
 }
