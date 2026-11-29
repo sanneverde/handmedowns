@@ -10,6 +10,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "koekjes",
    "amandel",
@@ -61,6 +63,8 @@ window.RECIPES = [
   "by": "Margot",
   "photo": "",
   "image": "images/tiramisu.jpg",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "tiramisu",
    "mandarijn",
@@ -135,6 +139,8 @@ window.RECIPES = [
   "by": "Tony & Richard",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "stoofpot",
    "rundvlees",
@@ -214,6 +220,83 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "het-beste-focacciabrood",
+  "title": "Het beste focacciabrood",
+  "category": "Borrel",
+  "servings": null,
+  "time": "1 nacht + ca. 3,5 uur",
+  "kcal": "",
+  "by": "Iris",
+  "photo": "",
+  "image": "images/focaccia.jpg",
+  "note_image": "images/focaccia-brunch.jpg",
+  "letter": "<p>Lieve San,</p><p>Elke keer als ik deze focaccia maak krijg ik zo veel complimentjes van mijn vrienden of huisgenoten. Naar mijn mening is het dan ook het beste focaccia recept dat er is 😉. Begin wel de avond van te voren al met het deeg maken, dan heb je de volgende dag dit heerlijke brood. Dit is een van mijn go-to receptjes voor een potluck dinner. Ook perfect voor bij een picknick, paasbrunch of als bijgerecht bij soep, salade of je lunch!</p><p>xx Iris</p>",
+  "tags": [
+   "focaccia",
+   "brood",
+   "bakken",
+   "rozemarijn",
+   "potluck"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "500 g bloem",
+      "qty": 500.0,
+      "rest": " g bloem"
+     },
+     {
+      "text": "2 tl zout",
+      "qty": 2.0,
+      "rest": " tl zout"
+     },
+     {
+      "text": "475 ml lauwwarm water",
+      "qty": 475.0,
+      "rest": " ml lauwwarm water"
+     },
+     {
+      "text": "1 tl suiker",
+      "qty": 1.0,
+      "rest": " tl suiker"
+     },
+     {
+      "text": "2 tl gist",
+      "qty": 2.0,
+      "rest": " tl gist"
+     },
+     {
+      "text": "olijfolie"
+     },
+     {
+      "text": "verse rozemarijn"
+     },
+     {
+      "text": "oregano"
+     },
+     {
+      "text": "(grof) zout"
+     },
+     {
+      "text": "eventueel zongedroogde tomaatjes of olijven"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Meng de bloem met het zout. Meng in een aparte maatbeker het lauwwarme water met de suiker en de gist.",
+   "Voeg alles samen en kneed in een kom tot een plakkerig deeg. Bedek met olijfolie, dek af met vershoudfolie of een natte theedoek en laat een nacht rusten in de koelkast.",
+   "De volgende dag: leg het deeg in een met olijfolie ingevette ovenschaal en laat het nog 3 uur rusten buiten de koelkast.",
+   "Duw je vingers in het deeg voor de luchtbelletjes. Top af met rozemarijn, oregano, (grof) zout en eventueel zongedroogde tomaatjes of olijven. Bak 20–30 min. op 180 °C, tot de bovenkant goudbruin is.",
+   "Laat even afkoelen, snijd in vierkante stukken en eet smakelijk!"
+  ],
+  "extra": []
+ },
+ {
   "slug": "romige-tagliatelle-met-zalm",
   "title": "Romige tagliatelle met zalm",
   "category": "Hoofdgerecht",
@@ -223,6 +306,8 @@ window.RECIPES = [
   "by": "Margot",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "pasta",
    "zalm",
@@ -304,6 +389,8 @@ window.RECIPES = [
   "by": "Tony & Richard",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "lasagne",
    "pasta",
@@ -397,6 +484,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "chocolademousse",
    "chocolade",
@@ -473,6 +562,114 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "loaded-sweet-potatoes-with-tahini-butter-sauce",
+  "title": "Loaded sweet potatoes with tahini butter sauce",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "",
+  "kcal": "",
+  "by": "Iris",
+  "photo": "",
+  "image": "images/sweet-potatoes.jpg",
+  "note_image": "images/sweet-potatoes-canal.jpg",
+  "letter": "<p>Lieve San,</p><p>Dit recept doet mij altijd denken aan mijn vorige huis. Daar maakte ik dit vaak met mijn huisgenootjes en dat aten we dan op op ons bankje voor de deur en aan de gracht. Maar ook met slechter weer is dit recept super comforting! Hopelijk vind jij het net zo lekker als wij!</p><p>xx Iris</p>",
+  "tags": [
+   "zoete aardappel",
+   "kikkererwten",
+   "spinazie",
+   "tahini",
+   "vegetarisch"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "Voor het gerecht",
+    "items": [
+     {
+      "text": "3–4 middelgrote zoete aardappelen",
+      "qty": 3.0,
+      "qty_max": 4.0,
+      "rest": " middelgrote zoete aardappelen"
+     },
+     {
+      "text": "2 blikken kikkererwten (à 400 g), uitgelekt",
+      "qty": 2.0,
+      "rest": " blikken kikkererwten (à 400 g), uitgelekt"
+     },
+     {
+      "text": "400 g spinazie",
+      "qty": 400.0,
+      "rest": " g spinazie"
+     },
+     {
+      "text": "3 el sesamzaad",
+      "qty": 3.0,
+      "rest": " el sesamzaad"
+     },
+     {
+      "text": "2 bosuitjes, fijngesneden",
+      "qty": 2.0,
+      "rest": " bosuitjes, fijngesneden"
+     },
+     {
+      "text": "olijfolie"
+     },
+     {
+      "text": "zout en peper"
+     },
+     {
+      "text": "crispy chili-olie (optioneel)"
+     }
+    ]
+   },
+   {
+    "heading": "Voor de saus",
+    "items": [
+     {
+      "text": "40 g boter",
+      "qty": 40.0,
+      "rest": " g boter"
+     },
+     {
+      "text": "3 el tahini",
+      "qty": 3.0,
+      "rest": " el tahini"
+     },
+     {
+      "text": "½ el sojasaus",
+      "qty": 0.5,
+      "rest": " el sojasaus"
+     },
+     {
+      "text": "1 tl maplesiroop",
+      "qty": 1.0,
+      "rest": " tl maplesiroop"
+     },
+     {
+      "text": "1 el limoensap",
+      "qty": 1.0,
+      "rest": " el limoensap"
+     },
+     {
+      "text": "1–2 el warm water",
+      "qty": 1.0,
+      "qty_max": 2.0,
+      "rest": " el warm water"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Verwarm de oven voor op 200 °C (hetelucht 180 °C). Prik de zoete aardappelen rondom in met een vork, wrijf ze in met olijfolie, zout en peper en leg ze op een bakplaat. Rooster ze 40–50 min., tot ze vanbinnen helemaal zacht zijn. (In de magnetron zijn ze in 5–10 min. gaar.)",
+   "Verhit een scheut olijfolie in een grote koekenpan op middelhoog vuur. Bak de kikkererwten met zout en peper ca. 8 min., tot ze goudbruin en licht knapperig zijn. Bak de spinazie nog 2–3 min. mee tot die geslonken is. Snijd de bosui fijn en houd apart.",
+   "Smelt voor de saus de boter in een kommetje. Voeg de tahini, sojasaus, maplesiroop, het limoensap en 1 el warm water toe en klop goed door. De saus kan eerst gaan schiften: blijf roeren en voeg zo nodig nog wat warm water toe tot hij glad is.",
+   "Snijd de zoete aardappelen in de lengte open en maak de binnenkant los met een vork. Breng eventueel op smaak met extra zout en peper. Schep de kikkererwten en spinazie erop en besprenkel met de tahinibotersaus.",
+   "Garneer met sesamzaad, bosui en eventueel crispy chili-olie. Eet smakelijk!"
+  ],
+  "extra": []
+ },
+ {
   "slug": "traybake-met-gehaktballetjes-en-orzo-in-tomatensaus",
   "title": "Traybake met gehaktballetjes en orzo in tomatensaus",
   "category": "Hoofdgerecht",
@@ -482,6 +679,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "images/traybake-orzo.jpg",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "orzo",
    "pasta",
@@ -572,6 +771,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "shortbread",
    "karamel",
@@ -657,6 +858,8 @@ window.RECIPES = [
   "by": "Tony & Richard",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "pasta",
    "orecchiette",
@@ -745,6 +948,8 @@ window.RECIPES = [
   "by": "Annabelle",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "naan",
    "groenten",
@@ -823,6 +1028,8 @@ window.RECIPES = [
   "by": "Tony & Richard",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "orzo",
    "pasta",
@@ -952,6 +1159,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "images/pan-lasagne.jpg",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "pasta",
    "lasagne",
@@ -1051,6 +1260,8 @@ window.RECIPES = [
   "by": "Laura",
   "photo": "",
   "image": "images/rice-bowl.jpg",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "rijst",
    "bonen",
@@ -1156,6 +1367,8 @@ window.RECIPES = [
   "by": "Annabelle",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "pasta",
    "rigatoni",
@@ -1246,6 +1459,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "tonijn",
    "tartaar",
@@ -1348,6 +1563,8 @@ window.RECIPES = [
   "by": "Margot",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "kalfsvlees",
    "tonijn",
@@ -1439,6 +1656,8 @@ window.RECIPES = [
   "by": "San",
   "photo": "",
   "image": "",
+  "note_image": "",
+  "letter": "",
   "tags": [
    "curry",
    "kip",

@@ -282,7 +282,15 @@
       ${dishPhoto(r, 'on-right')}
       ${steps ? `<h2 class="section-label">Bereiding</h2><ol class="steps">${steps}</ol>` : ''}
       ${extra}
+      ${letter(r)}
       ${r.note ? `<p class="note">← ${r.note}</p>` : ''}`;
+  }
+
+  // A personal note from the cook: a small handwritten card, with an optional pinned photo.
+  function letter(r) {
+    if (!r.letter) return '';
+    const photo = r.note_image ? `<img class="letter-photo" src="${esc(r.note_image)}" alt="" loading="lazy">` : '';
+    return `<aside class="letter" aria-label="Notitie van ${esc(cookName(r) || 'de kok')}">${photo}<div class="letter-text">${r.letter}</div></aside>`;
   }
 
   /* ---------- spreads ---------- */

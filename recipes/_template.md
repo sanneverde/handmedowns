@@ -15,6 +15,8 @@ by: Oma Jo
 photo:
 # image: a photo of the dish, e.g. images/stoofpot.jpg (landscape works best)
 image:
+# note_image: a photo pinned to the personal note (portrait works best)
+note_image:
 tags: stoof, winter
 note: een handgeschreven krabbel in de kantlijn
 ---
@@ -38,3 +40,10 @@ Een paar zinnen over het recept: waar het vandaan komt, wanneer je het maakt.
 2. Tweede stap. Gebruik **vet** of *schuin* als je wilt.
 3. Derde stap.
 
+## Note
+
+Lieve …,
+
+Een persoonlijk briefje van de kok. Verschijnt als handgeschreven kaartje onder de bereiding (deze sectie mag weg).
+
+xx …

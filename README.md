@@ -31,6 +31,7 @@ The build uses only Python's standard library and writes everything into `recipe
 - `### Heading` inside `## Ingredients` starts an ingredient group (for example "Voor de saus").
 - `by` is shown as "van …" under the title, with a small round photo. The cooks are listed once in `COOKS` at the top of `book.js`, each with their photo (or `''` while there is none), so their recipes only need `by: San`. Everyone in `COOKS` appears on the home page, even before they have a recipe. To add a photo, put a square image in `images/` and fill it in at `COOKS` (or set `photo: images/name.jpg` in a recipe). Without a photo, a circle with their initials is shown ("T&R" for "Tony & Richard").
 - `image` is a photo of the dish (put it in `images/`; landscape works best). It appears at the top of the right page, or above the title on phones.
+- A `## Note` section is a personal note from the cook. It appears as a small handwritten card after the steps, with the `note_image` photo pinned to it like a polaroid.
 - `tags` are not shown on the page.
 - `category` must be one of Lunch, Voorgerecht, Hoofdgerecht, Dessert or Borrel (see `CATEGORIES` in `book.js`; the colours are at the top of `style.css`). Recipes are sorted in that order and then alphabetically. The URL slug is made from the title.
 

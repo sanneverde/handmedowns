@@ -21,6 +21,8 @@ OUTPUT = ROOT / "recipes.js"
 # Any other "## Heading" becomes an extra section shown on the right-hand page.
 INGREDIENT_HEADINGS = {"ingredients", "ingrediënten", "ingredienten"}
 STEP_HEADINGS = {"steps", "method", "directions", "bereiding", "werkwijze"}
+# A personal note from the cook, shown as a handwritten card after the steps.
+NOTE_HEADINGS = {"note", "letter", "notitie", "brief"}
 
 FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125}
 NUMBER = r"(?:\d+(?:[.,]\d+)?(?:\s*[½¼¾⅓⅔⅛])?|\d+/\d+|[½¼¾⅓⅔⅛])"
@@ -174,6 +176,8 @@ def read_recipe(path):
         "by": meta.get("by", ""),
         "photo": meta.get("photo", ""),
         "image": meta.get("image", ""),
+        "note_image": meta.get("note_image", ""),
+        "letter": "",
         "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
         "note": inline(meta.get("note", "")),
         "intro": blocks(sections[0][1]),
@@ -192,6 +196,8 @@ def read_recipe(path):
             recipe["ingredients"] = parse_ingredients(lines)
         elif key in STEP_HEADINGS:
             recipe["steps"] = parse_steps(lines)
+        elif key in NOTE_HEADINGS:
+            recipe["letter"] = blocks(lines)
         else:
             recipe["extra"].append({"heading": inline(heading), "html": blocks(lines)})
     return recipe
