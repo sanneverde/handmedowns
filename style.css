@@ -28,11 +28,11 @@
   color-scheme: light;
 }
 
-/* Lunch: deep olive (#3F4900) with pale olive-yellow text */
+/* Lunch: Orange Topaze */
 [data-category="lunch"] {
-  --base: #3F4900; --on-base: #E6EDA0;
-  --paper: #F3F5DF; --ink: #2A3000; --ink-2: #3A4207; --muted: #5A6320;
-  --rule: #E2E6C2; --rule-strong: #C8CE95;
+  --base: #FF5C34; --on-base: #3D0F04;
+  --paper: #FFEAE2; --ink: #401206; --ink-2: #561A0A; --muted: #7A2E18;
+  --rule: #F9CDBD; --rule-strong: #F0A88F;
 }
 /* Voorgerechten: Cool Blue */
 [data-category="starter"] {
@@ -40,11 +40,11 @@
   --paper: #F1F9FF; --ink: #1A3247; --ink-2: #26425B; --muted: #46637A;
   --rule: #CFE4F4; --rule-strong: #A9CBE4;
 }
-/* Hoofdgerechten: Orange Topaze */
+/* Hoofdgerechten: deep olive (#3F4900) with pale olive-yellow text */
 [data-category="main"] {
-  --base: #FF5C34; --on-base: #3D0F04;
-  --paper: #FFEAE2; --ink: #401206; --ink-2: #561A0A; --muted: #7A2E18;
-  --rule: #F9CDBD; --rule-strong: #F0A88F;
+  --base: #3F4900; --on-base: #E6EDA0;
+  --paper: #F3F5DF; --ink: #2A3000; --ink-2: #3A4207; --muted: #5A6320;
+  --rule: #E2E6C2; --rule-strong: #C8CE95;
 }
 /* Desserts: Cassis */
 [data-category="dessert"] {
@@ -61,7 +61,7 @@
 
 body[data-category] { --desk: var(--base); --ring: var(--on-base); --chip-edge: rgba(0, 0, 0, 0.12); }
 body[data-category="dessert"] { --chip-edge: rgba(235, 195, 215, 0.4); }
-body[data-category="lunch"] { --chip-edge: rgba(230, 237, 160, 0.4); }
+body[data-category="main"] { --chip-edge: rgba(230, 237, 160, 0.4); }
 
 * { box-sizing: border-box; }
 

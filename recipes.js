@@ -228,7 +228,7 @@ window.RECIPES = [
   "kcal": "",
   "by": "Iris",
   "photo": "",
-  "image": "images/focaccia-straight.jpg",
+  "image": "images/focaccia-whole.jpg",
   "note_image": "images/focaccia-brunch.jpg",
   "letter": "<p>Lieve San,</p><p>Elke keer als ik deze focaccia maak krijg ik zo veel complimentjes van mijn vrienden of huisgenoten. Naar mijn mening is het dan ook het beste focaccia recept dat er is 😉. Begin wel de avond van te voren al met het deeg maken, dan heb je de volgende dag dit heerlijke brood. Dit is een van mijn go-to receptjes voor een potluck dinner. Ook perfect voor bij een picknick, paasbrunch of als bijgerecht bij soep, salade of je lunch!</p><p>xx Iris</p>",
   "tags": [

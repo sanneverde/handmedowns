@@ -6,7 +6,7 @@ time: 1 nacht + ca. 3,5 uur
 kcal:
 by: Iris
 photo:
-image: images/focaccia-straight.jpg
+image: images/focaccia-whole.jpg
 note_image: images/focaccia-brunch.jpg
 tags: focaccia, brood, bakken, rozemarijn, potluck
 note:
