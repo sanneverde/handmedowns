@@ -486,7 +486,7 @@
   });
 
   // A small "Bon appétit!" sticker with a burst of dots, gone after a few seconds.
-  const CHEER_DOTS = ['#3F4900', '#D7EFFF', '#F0683F', '#351E28', '#F48FB8', '#6B4330'];
+  const CHEER_DOTS = ['#3F4900', '#D7EFFF', '#F4DC85', '#351E28', '#F48FB8', '#6B4330'];
   function cheer(category) {
     document.querySelector('.cheer')?.remove();
     const el = document.createElement('div');

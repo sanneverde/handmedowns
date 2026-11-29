@@ -28,11 +28,11 @@
   color-scheme: light;
 }
 
-/* Lunch: Orange Topaze, toned down a little (#F0683F) */
+/* Lunch: butter yellow with dark brown-olive text */
 [data-category="lunch"] {
-  --base: #F0683F; --on-base: #3D0F04;
-  --paper: #FFEAE2; --ink: #401206; --ink-2: #561A0A; --muted: #7A2E18;
-  --rule: #F9CDBD; --rule-strong: #F0A88F;
+  --base: #F4DC85; --on-base: #4A3A08;
+  --paper: #FDF8E4; --ink: #3A2E05; --ink-2: #4A3B0A; --muted: #6B5815;
+  --rule: #F1E6B8; --rule-strong: #E3D08A;
 }
 /* Voorgerechten: Cool Blue */
 [data-category="starter"] {
