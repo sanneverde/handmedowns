@@ -449,7 +449,7 @@
     }
   });
 
-  // A small "Eet smakelijk!" sticker with a burst of dots, gone after a few seconds.
+  // A small "Bon appétit!" sticker with a burst of dots, gone after a few seconds.
   const CHEER_DOTS = ['#3F4900', '#D7EFFF', '#FF5C34', '#351E28', '#F48FB8', '#6B4330'];
   function cheer(category) {
     document.querySelector('.cheer')?.remove();
@@ -462,7 +462,7 @@
       const distance = 60 + Math.random() * 40;
       return `<span class="cheer-dot" style="--angle:${angle}deg;--distance:${distance}px;background:${colour}" aria-hidden="true"></span>`;
     }).join('');
-    el.innerHTML = `${dots}<span class="cheer-text">Eet smakelijk!</span>`;
+    el.innerHTML = `${dots}<span class="cheer-text">Bon appétit!</span>`;
     document.body.append(el);
     setTimeout(() => el.remove(), 2800);
   }

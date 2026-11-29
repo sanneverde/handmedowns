@@ -8,7 +8,7 @@
 - Each category has its own colour: deep olive for Lunch, Cool Blue, Orange Topaze and Cassis from the Pinterest Palette 2026, and pink with burgundy for Borrel. In a category, that colour is the base: the background takes the bold colour, the pages a pastel of the same hue, and the text a dark shade of it (every pair is at least 4.5:1 contrast).
 - With no category selected you see the home spread on a warm brown desk: "hand me downs" with a short intro on the left, and the cooks ("Aanschuiven bij") on the right, each with their photo and number of recipes. Clicking a cook opens their own spread with all their recipes; these pages are not in the category row.
 - Each recipe shows who it's from ("van San") with a small round photo, linking to that cook's page, or their initial in a circle until a photo is added.
-- You can tap ingredients and steps to tick them off while cooking. Ticking off the last step pops up a little "Eet smakelijk!". The − / + buttons change the number of servings and scale the amounts.
+- You can tap ingredients and steps to tick them off while cooking. Ticking off the last step pops up a little "Bon appétit!". The − / + buttons change the number of servings and scale the amounts.
 - Every recipe has its own link (`index.html#/<slug>`) and can be printed.
 
 ## Adding or editing a recipe
