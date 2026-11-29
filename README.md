@@ -42,3 +42,18 @@ The build uses only Python's standard library and writes everything into `recipe
 | `build.py` | turns `recipes/*.md` into `recipes.js` |
 | `recipes/` | the recipes, one Markdown file each |
 | `recipes.js` | generated; don't edit by hand |
+
+## Publishing
+
+The site is hosted on GitHub Pages at **https://sanneverde.github.io/handmedowns/**, served straight from the `main` branch (the empty `.nojekyll` file tells GitHub to serve the files as they are).
+
+To update it after adding or editing recipes:
+
+```sh
+python3 build.py
+git add -A
+git commit -m "Add a recipe"
+git push
+```
+
+GitHub rebuilds the site within a minute or two after each push.
