@@ -20,11 +20,12 @@
     { id: 'drinks', name: 'Borrel', label: 'Borrel', slug: 'borrel' },
   ];
 
-  // Photos of the people recipes are from, by the name used in `by:`.
-  // A recipe's own `photo:` field overrides this.
+  // Photos of the cooks, by the name used in `by:`. Everyone here is listed on the
+  // home page, even before they have a recipe. A recipe's own `photo:` field overrides this.
   const PHOTOS = {
     San: 'images/san.jpg',
     Margot: 'images/margot.jpg',
+    Vera: 'images/vera.jpg',
   };
 
   const categoryOf = (name) => {
@@ -47,11 +48,11 @@
   views.forEach((v, i) => { v.pos = i; });
   const chapterOf = (c) => views.find((v) => v.kind === 'chapter' && v.category === c);
 
-  // The cooks: everyone named in a recipe's `by:`, alphabetically.
+  // The cooks: everyone in PHOTOS or named in a recipe's `by:`, alphabetically.
   const slugify = (text) => String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const cookName = (r) => String(r.by || '').trim();
-  const cookViews = [...new Set(allRecipes.map(cookName).filter(Boolean))]
+  const cookViews = [...new Set([...Object.keys(PHOTOS), ...allRecipes.map(cookName).filter(Boolean)])]
     .sort((a, b) => a.localeCompare(b, 'nl'))
     .map((name) => ({ kind: 'cook', name, slug: slugify(name), category: null, pos: 0.5 }));
   const cookOf = (name) => cookViews.find((v) => v.name === name);
@@ -158,7 +159,7 @@
   function cooksPage() {
     const rows = cookViews.map((v) => {
       const n = recipeViewsBy(v.name).length;
-      return `<li><a href="${hashFor(v)}">${avatar(v.name, '', 'medium')}<span class="cook-name">${esc(v.name)}<small>${n} ${n === 1 ? 'recept' : 'recepten'}</small></span></a></li>`;
+      return `<li><a href="${hashFor(v)}">${avatar(v.name, '', 'medium')}<span class="cook-name">${esc(v.name)}<small>${n ? `${n} ${n === 1 ? 'recept' : 'recepten'}` : 'nog geen recepten'}</small></span></a></li>`;
     }).join('');
     return `
       <h2 class="label">Aanschuiven bij</h2>
@@ -177,7 +178,8 @@
     const list = recipeViewsBy(v.name).map((rv) => rv.recipe);
     return `
       <h2 class="label">Recepten</h2>
-      <ol class="toc">${list.map((r, i) => recipeLink(r, i + 1, 'cook')).join('')}</ol>`;
+      ${list.length ? `<ol class="toc">${list.map((r, i) => recipeLink(r, i + 1, 'cook')).join('')}</ol>`
+        : '<p class="empty">Hier komen nog recepten.</p>'}`;
   }
 
   // `number` (optional) shows the recipe's place in the list. On a cook's page

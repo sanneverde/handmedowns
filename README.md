@@ -29,7 +29,7 @@ The build uses only Python's standard library and writes everything into `recipe
 
 - Ingredient lines that start with an amount (`300 g …`, `½ bosje …`, `2-3 tenen …`) are scaled when the number of servings changes. Lines without an amount ("zout en peper") stay as they are.
 - `### Heading` inside `## Ingredients` starts an ingredient group (for example "Voor de saus").
-- `by` is shown as "van …" under the title, with a small round photo. Photos of regular contributors are listed once in `PHOTOS` at the top of `book.js` (San is already there), so their recipes only need `by: San`. For someone else, put a square image in `images/` and either add them to `PHOTOS` or set `photo: images/name.jpg` in the recipe. Without a photo, a circle with their initial is shown.
+- `by` is shown as "van …" under the title, with a small round photo. Photos of the cooks are listed once in `PHOTOS` at the top of `book.js` (San, Margot and Vera are there), so their recipes only need `by: San`. Everyone in `PHOTOS` appears on the home page, even before they have a recipe. For someone else, put a square image in `images/` and either add them to `PHOTOS` or set `photo: images/name.jpg` in the recipe. Without a photo, a circle with their initial is shown.
 - `tags` are not shown on the page.
 - `category` must be one of Lunch, Voorgerecht, Hoofdgerecht, Dessert or Borrel (see `CATEGORIES` in `book.js`; the colours are at the top of `style.css`). Recipes are sorted in that order and then alphabetically. The URL slug is made from the title.
 
