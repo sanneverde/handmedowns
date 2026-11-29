@@ -6,9 +6,8 @@ time: 25 min
 kcal: 800
 from:
 year:
-equipment: hapjespan of wok
 tags: curry, kip, linzen, doordeweeks
-note: sambal apart erbij, dan kiest iedereen zelf hoe pittig!
+note:
 ---
 
 Romige gele curry met kokosmelk, zoete puntpaprika en linzen uit blik. In een half uurtje op tafel en de linzen maken hem extra vullend.
@@ -35,7 +34,3 @@ Romige gele curry met kokosmelk, zoete puntpaprika en linzen uit blik. In een ha
 4. Voeg de puntpaprika en kokosmelk toe en breng aan de kook. Stoof afgedekt ca. 5 min. op laag vuur, tot de kip gaar is.
 5. Laat de linzen uitlekken, schep ze door de curry en warm 1 min. mee. Breng op smaak met peper en eventueel zout.
 6. Bestrooi met de koriander en serveer met de rijst.
-
-## Tips
-
-Zet de sambal apart op tafel, dan maakt iedereen de curry zo pittig als die zelf wil.

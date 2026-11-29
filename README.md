@@ -1,6 +1,6 @@
 # handmedowns
 
-**Hand Me Downs** is a recipe archive that looks like an open recipe book. The site's text is in Dutch.
+**Hand me downs** is a recipe archive that looks like an open recipe book. The site's text is in Dutch.
 
 - On desktop and in landscape on a tablet you see a two-page spread. The left page has the title, intro and ingredients; the right page has the method, tips and a handwritten note. Pages turn with an animation.
 - On phones and in portrait on a tablet you see one page at a time; swipe to turn pages.
@@ -13,7 +13,7 @@
 ## Adding or editing a recipe
 
 1. Copy `recipes/_template.md` to `recipes/<some-name>.md`. Any file name works; files starting with `_` are ignored.
-2. Fill in the front matter (`title`, `category`, `servings`, `time`, `kcal`, `from`, `year`, `equipment`, `tags`, `note`) and the sections `## Ingredients` and `## Steps`. Any other section (`## Tips`, …) is shown on the right-hand page under its own heading. Field values and text appear on the site, so write those in Dutch.
+2. Fill in the front matter (`title`, `category`, `servings`, `time`, `kcal`, `from`, `year`, `tags`, `note`) and the sections `## Ingredients` and `## Steps`. Any other section you add (for example `## Tips`) is shown on the right-hand page under its own heading. Field values and text appear on the site, so write those in Dutch.
 3. Run the build:
 
    ```sh

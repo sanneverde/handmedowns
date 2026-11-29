@@ -9,14 +9,13 @@ window.RECIPES = [
   "kcal": "800",
   "from": "",
   "year": "",
-  "equipment": "hapjespan of wok",
   "tags": [
    "curry",
    "kip",
    "linzen",
    "doordeweeks"
   ],
-  "note": "sambal apart erbij, dan kiest iedereen zelf hoe pittig!",
+  "note": "",
   "intro": "<p>Romige gele curry met kokosmelk, zoete puntpaprika en linzen uit blik. In een half uurtje op tafel en de linzen maken hem extra vullend.</p>",
   "ingredients": [
    {
@@ -86,11 +85,6 @@ window.RECIPES = [
    "Laat de linzen uitlekken, schep ze door de curry en warm 1 min. mee. Breng op smaak met peper en eventueel zout.",
    "Bestrooi met de koriander en serveer met de rijst."
   ],
-  "extra": [
-   {
-    "heading": "Tips",
-    "html": "<p>Zet de sambal apart op tafel, dan maakt iedereen de curry zo pittig als die zelf wil.</p>"
-   }
-  ]
+  "extra": []
  }
 ];

@@ -1,4 +1,4 @@
-/* Hand Me Downs · recipe book
+/* Hand me downs · recipe book
    Colours: Pinterest Palette 2026 (Wasabi, Cool Blue, Orange Topaze, Cassis) plus Roze & Bordeaux.
    Each category's colour is the base: the desk around the book takes the bold colour,
    the pages a pastel of the same hue, and all text a dark shade of that hue.
@@ -367,8 +367,8 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .step {
   display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 14px;
+  grid-template-columns: 1.4em 1fr;
+  gap: 12px;
   width: 100%;
   padding: 10px 0;
   border: 0;
@@ -378,21 +378,15 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   line-height: 1.5;
 }
 .step .num {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--base);
-  color: var(--on-base);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-base) 25%, transparent);
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 500;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--muted);
 }
 .step[aria-pressed="true"] { color: var(--muted); }
 .step[aria-pressed="true"] > span:last-child { text-decoration: line-through; }
-.step[aria-pressed="true"] .num { background: var(--rule); color: var(--muted); }
+.step[aria-pressed="true"] .num { color: var(--rule-strong); }
 
 .prose { color: var(--ink-2); }
 .prose ul, .prose ol { margin: 0 0 0.8em; padding-left: 1.2em; }

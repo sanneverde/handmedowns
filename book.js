@@ -1,4 +1,4 @@
-/* Hand Me Downs · the book
+/* Hand me downs · the book
    The book is a linear sequence of spreads ("views"):
      home (title page + table of contents)
      → for each category: its chapter opening (title page + list of its recipes),
@@ -126,7 +126,7 @@
 
   function titlePage() {
     return `
-      <h1 class="book-title">Hand Me Downs</h1>
+      <h1 class="book-title">Hand me downs</h1>
       <p class="subtitle">Recepten om door te geven.</p>`;
   }
 
@@ -214,7 +214,7 @@
   }
 
   function recipeLeft(r, c) {
-    const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`, r.equipment]
+    const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
     const origin = r.from
       ? `<div class="origin"><span class="label">Uit de keuken van</span><span class="name">${esc(r.from)}${r.year ? ' · ' + esc(r.year) : ''}</span></div>`
@@ -274,9 +274,9 @@
     document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = current.pos === 0; });
     document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = current.pos === views.length - 1; });
     setCategory(document.body, current.category);
-    document.title = current.kind === 'recipe' ? `${current.recipe.title} · Hand Me Downs`
-      : current.kind === 'chapter' ? `${current.category.label} · Hand Me Downs`
-        : 'Hand Me Downs · recepten om door te geven';
+    document.title = current.kind === 'recipe' ? `${current.recipe.title} · Hand me downs`
+      : current.kind === 'chapter' ? `${current.category.label} · Hand me downs`
+        : 'Hand me downs · recepten om door te geven';
     updateChapters();
   }
 
