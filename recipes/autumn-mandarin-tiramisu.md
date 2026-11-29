@@ -1,12 +1,12 @@
 ---
-title: Tiramisu met mandarijn en sambuca
+title: Herfstige tiramisu met mandarijnen
 category: Dessert
 servings: 4
 time: 25 min
 kcal: 400
 by: Margot
 photo:
-image:
+image: images/tiramisu.jpg
 tags: tiramisu, mandarijn, bitterkoekjes, mascarpone, Italiaans
 note:
 ---
