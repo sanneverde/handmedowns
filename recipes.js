@@ -246,6 +246,84 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "naan-met-groenten",
+  "title": "Naan met groenten",
+  "category": "Lunch",
+  "servings": 4,
+  "time": "",
+  "kcal": "",
+  "by": "Annabelle",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "naan",
+   "groenten",
+   "hummus",
+   "pesto",
+   "feta",
+   "parmaham"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "4 naan",
+      "qty": 4.0,
+      "rest": " naan"
+     },
+     {
+      "text": "1 aubergine",
+      "qty": 1.0,
+      "rest": " aubergine"
+     },
+     {
+      "text": "2 paprika's",
+      "qty": 2.0,
+      "rest": " paprika's"
+     },
+     {
+      "text": "1 doosje cherrytomaatjes",
+      "qty": 1.0,
+      "rest": " doosje cherrytomaatjes"
+     },
+     {
+      "text": "1 pak plakjes parmaham",
+      "qty": 1.0,
+      "rest": " pak plakjes parmaham"
+     },
+     {
+      "text": "1 bakje pittige hummus",
+      "qty": 1.0,
+      "rest": " bakje pittige hummus"
+     },
+     {
+      "text": "1 bakje verse pesto",
+      "qty": 1.0,
+      "rest": " bakje verse pesto"
+     },
+     {
+      "text": "1 blok feta",
+      "qty": 1.0,
+      "rest": " blok feta"
+     },
+     {
+      "text": "rucola"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Snijd de aubergine en paprika's in stukjes en halveer de cherrytomaatjes. Bak alle groenten in een pan tot ze zacht en licht gekleurd zijn.",
+   "Verwarm intussen de naan in de oven.",
+   "Besmeer de naan met hummus en pesto.",
+   "Verdeel de groenten en de parmaham over de naan. Verkruimel de feta erover en maak af met rucola."
+  ],
+  "extra": []
+ },
+ {
   "slug": "panlasagne-met-gehakt-en-mozzarella",
   "title": "Panlasagne met gehakt en mozzarella",
   "category": "Hoofdgerecht",
