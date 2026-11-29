@@ -135,9 +135,13 @@
     return [r.title, r.category, r.from, ...r.tags, ...ingredients].join(' ').toLowerCase();
   }
 
-  function recipeLink(r) {
+  // `number` (optional) shows the recipe's place within its chapter.
+  function recipeLink(r, number) {
     const sub = [r.time, r.from && `van ${r.from}`].filter(Boolean).map(esc).join(' · ');
-    return `<li><a href="#/${esc(r.slug)}">${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}</a></li>`;
+    const text = `${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}`;
+    return number
+      ? `<li><a href="#/${esc(r.slug)}" class="numbered"><span class="num">${number}</span><span>${text}</span></a></li>`
+      : `<li><a href="#/${esc(r.slug)}">${text}</a></li>`;
   }
 
   function tocList() {
@@ -177,8 +181,8 @@
   function chapterContents(c) {
     const list = recipesIn(c);
     return `
-      <h2 class="label">In dit hoofdstuk</h2>
-      ${list.length ? `<ol class="toc">${list.map(recipeLink).join('')}</ol>`
+      <h2 class="label">Recepten</h2>
+      ${list.length ? `<ol class="toc">${list.map((r, i) => recipeLink(r, i + 1)).join('')}</ol>`
         : '<p class="empty">Hier komen nog recepten.</p>'}`;
   }
 

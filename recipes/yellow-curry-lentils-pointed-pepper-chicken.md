@@ -1,5 +1,5 @@
 ---
-title: Gele curry met linzen, puntpaprika & kip
+title: Gele curry met puntpaprika & kip
 category: Hoofdgerecht
 servings: 4
 time: 25 min
@@ -24,7 +24,6 @@ Romige gele curry met kokosmelk, zoete puntpaprika en linzen uit blik. In een ha
 - 70 g gele curry kruidenpasta
 - 400 ml kokosmelk (blik)
 - 400 g linzen in blik
-- sambal, naar smaak
 
 ## Steps
 
