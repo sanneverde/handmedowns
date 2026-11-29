@@ -193,6 +193,97 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "vitello-tonnato",
+  "title": "Vitello tonnato",
+  "category": "Voorgerecht",
+  "servings": 4,
+  "time": "10 min",
+  "kcal": "",
+  "by": "Margot",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "kalfsvlees",
+   "tonijn",
+   "kappertjes",
+   "Italiaans"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "400 g kalfsfricandeau, in dunne plakjes",
+      "qty": 400.0,
+      "rest": " g kalfsfricandeau, in dunne plakjes"
+     },
+     {
+      "text": "2 blikjes stukken tonijn (à 160 g)",
+      "qty": 2.0,
+      "rest": " blikjes stukken tonijn (à 160 g)"
+     },
+     {
+      "text": "3 el mayonaise",
+      "qty": 3.0,
+      "rest": " el mayonaise"
+     },
+     {
+      "text": "1 citroen",
+      "qty": 1.0,
+      "rest": " citroen"
+     },
+     {
+      "text": "70 g kappertjes",
+      "qty": 70.0,
+      "rest": " g kappertjes"
+     },
+     {
+      "text": "50 g zongedroogde tomaten",
+      "qty": 50.0,
+      "rest": " g zongedroogde tomaten"
+     },
+     {
+      "text": "120 ml olijfolie",
+      "qty": 120.0,
+      "rest": " ml olijfolie"
+     },
+     {
+      "text": "50 g doperwten (diepvries)",
+      "qty": 50.0,
+      "rest": " g doperwten (diepvries)"
+     },
+     {
+      "text": "1 handje rucola",
+      "qty": 1.0,
+      "rest": " handje rucola"
+     },
+     {
+      "text": "1 takje basilicum",
+      "qty": 1.0,
+      "rest": " takje basilicum"
+     },
+     {
+      "text": "peper en zout"
+     },
+     {
+      "text": "zonnebloemolie, om te frituren"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Laat de tonijn uitlekken. Draai hem in een keukenmachine met de mayonaise, het sap en de rasp van de citroen en 2 el kappertjes tot een gladde tonijnmayonaise.",
+   "Verwarm de zongedroogde tomaten met de olijfolie in een steelpannetje en laat 5 min. zachtjes koken. Pureer met een staafmixer en zeef door een fijne zeef of koffiefilter. Vang de tomatenolie op.",
+   "Kook de doperwten 2–3 min. en giet af.",
+   "Dep de rest van de kappertjes goed droog. Verhit een laag zonnebloemolie in een zware pan tot ca. 180 °C en frituur de kappertjes in twee porties 1–2 min., tot ze openspringen en lichtbruin zijn. Laat uitlekken op keukenpapier.",
+   "Leg het kalfsvlees op borden of een schaal, bestrooi met peper en zout en besprenkel met een beetje olijfolie. Verdeel de tonijnmayonaise erover.",
+   "Maak af met de gefrituurde kappertjes, doperwten, rucola en basilicum, en sprenkel de tomatenolie erover."
+  ],
+  "extra": []
+ },
+ {
   "slug": "gele-curry-met-puntpaprika-kip",
   "title": "Gele curry met puntpaprika & kip",
   "category": "Hoofdgerecht",
