@@ -128,8 +128,34 @@
 
   /* ---------- home: the cover ---------- */
 
+  // Spots for the bubbles on the cover: centre as % of the cover, size as % of its width.
+  // They stay in the bands above and below the title. The first spots go to the people
+  // in PHOTOS (in order); the rest become coloured circles.
+  const BUBBLE_SPOTS = [
+    { x: 11, y: 17, size: 15 }, { x: 83, y: 82, size: 16 }, { x: 88, y: 19, size: 11 },
+    { x: 42, y: 88, size: 9 }, { x: 30, y: 9, size: 7 }, { x: 69, y: 10, size: 9 },
+    { x: 52, y: 13, size: 4 }, { x: 9, y: 82, size: 10 }, { x: 25, y: 90, size: 5 },
+    { x: 63, y: 91, size: 6 }, { x: 95, y: 52, size: 5 }, { x: 5, y: 49, size: 4 },
+  ];
+  const BUBBLE_COLOURS = ['#E9F056', '#D7EFFF', '#FF5C34', '#F48FB8', '#351E28'];
+
+  function coverBubbles() {
+    const people = Object.entries(PHOTOS);
+    let colour = 0;
+    return BUBBLE_SPOTS.map((spot, i) => {
+      const style = `left:${spot.x}%;top:${spot.y}%;--size:${spot.size}cqi`;
+      if (i < people.length) {
+        const [name, photo] = people[i];
+        return `<img class="bubble photo" style="${style}" src="${esc(photo)}" alt="${esc(name)}">`;
+      }
+      const fill = BUBBLE_COLOURS[colour++ % BUBBLE_COLOURS.length];
+      return `<span class="bubble" style="${style};background:${fill}" aria-hidden="true"></span>`;
+    }).join('');
+  }
+
   function coverPage() {
     return `
+      <div class="bubbles">${coverBubbles()}</div>
       <h1 class="cover-title">hand me downs</h1>
       <p class="cover-text">Een verzameling van wat vrienden en familie het liefst maken. Recepten om door te geven.</p>`;
   }

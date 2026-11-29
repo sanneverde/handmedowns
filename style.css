@@ -435,6 +435,19 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   text-align: center;
   gap: clamp(20px, 3vw, 36px);
 }
+.bubbles { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.bubble {
+  position: absolute;
+  width: max(26px, var(--size));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.bubble.photo {
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--cover-text);
+}
+.cover-title, .cover-text { position: relative; }
 .cover-title {
   margin: 0;
   font-family: var(--display);
@@ -528,6 +541,7 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
   .page.cover { min-height: 68vh; border-radius: 10px; }
+  .bubble { width: max(26px, calc(var(--size) * 1.4)); }
   .page.chapter-contents { padding-top: var(--page-pad); }
   .page.chapter-contents::before { display: none; }
 
