@@ -75,6 +75,94 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "runderstoofpot-met-rode-peper",
+  "title": "Runderstoofpot met rode peper",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "20 min + 2 uur stoven",
+  "kcal": "620",
+  "by": "Tony & Richard",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "stoofpot",
+   "rundvlees",
+   "riblappen",
+   "rode peper",
+   "Gouverneur de Rouville"
+  ],
+  "note": "",
+  "intro": "<p>Van restaurant Gouverneur de Rouville.</p>",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "1 kg riblappen (rundvlees)",
+      "qty": 1.0,
+      "rest": " kg riblappen (rundvlees)"
+     },
+     {
+      "text": "50 g boter",
+      "qty": 50.0,
+      "rest": " g boter"
+     },
+     {
+      "text": "1 blikje tomatenpuree (140 g)",
+      "qty": 1.0,
+      "rest": " blikje tomatenpuree (140 g)"
+     },
+     {
+      "text": "1 runderbouillontablet",
+      "qty": 1.0,
+      "rest": " runderbouillontablet"
+     },
+     {
+      "text": "3 uien",
+      "qty": 3.0,
+      "rest": " uien"
+     },
+     {
+      "text": "2 rode pepers",
+      "qty": 2.0,
+      "rest": " rode pepers"
+     },
+     {
+      "text": "100 ml rodewijnazijn",
+      "qty": 100.0,
+      "rest": " ml rodewijnazijn"
+     },
+     {
+      "text": "2 el suiker",
+      "qty": 2.0,
+      "rest": " el suiker"
+     },
+     {
+      "text": "3 el ketjap manis",
+      "qty": 3.0,
+      "rest": " el ketjap manis"
+     },
+     {
+      "text": "1 rode paprika, in stukjes",
+      "qty": 1.0,
+      "rest": " rode paprika, in stukjes"
+     },
+     {
+      "text": "peper en zout"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Snijd het vlees in stukken. Smelt de boter in een braadpan en bak het vlees rondom bruin. Voeg de tomatenpuree toe en schenk er zoveel water bij dat het vlees net onderstaat. Voeg het bouillontablet toe en breng alles aan de kook.",
+   "Laat het vlees op laag vuur met de deksel schuin op de pan in 2 uur gaar worden. Roer af en toe.",
+   "Snipper intussen 2 uien zo fijn mogelijk en snijd de rode pepers zo klein mogelijk (verwijder eerst de zaadlijsten als je het minder pittig wilt). Meng de ui met de peper, de rodewijnazijn en de suiker en zet afgedekt weg.",
+   "Breng de stoofpot op smaak met ketjap, peper en zout. Snipper de laatste ui fijn en doe die met de paprika bij de stoofpot. Laat nog even doorwarmen.",
+   "Serveer met zilvervliesrijst en het pepermengsel."
+  ],
+  "extra": []
+ },
+ {
   "slug": "romige-tagliatelle-met-zalm",
   "title": "Romige tagliatelle met zalm",
   "category": "Hoofdgerecht",
