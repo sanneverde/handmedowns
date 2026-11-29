@@ -4,7 +4,8 @@
 
 - On desktop and in landscape on a tablet you see a two-page spread. The left page has the title, intro and ingredients; the right page has the method, tips and a handwritten note. Pages turn with an animation.
 - On phones and in portrait on a tablet you see one page at a time; swipe to turn pages.
-- A centred, horizontally scrollable row of categories (Lunch, Voorgerechten, Hoofdgerechten, Desserts, Borrel) sits above the book on desktop and at the bottom of the screen on mobile. Each category has its own colour: Wasabi, Cool Blue, Orange Topaze and Cassis from the Pinterest Palette 2026, plus Lavendel for Borrel. In a category, that colour is the base: the background takes the bold colour, the pages a pastel of the same hue, and the text a dark shade of it (every pair is at least 4.5:1 contrast). A category opens at its first recipe, or at a coloured chapter page if it has no recipes yet. Clicking the open category again goes back to the home spread.
+- A centred, horizontally scrollable row of categories (Lunch, Voorgerechten, Hoofdgerechten, Desserts, Borrel) sits above the book on desktop and at the bottom of the screen on mobile. Clicking a category opens its chapter: a title page in the category colour with a short list of its recipes on the right. Turning the page from there goes through that category's recipes and on to the next chapter. Clicking the open category again goes back to the home spread.
+- Each category has its own colour: Wasabi, Cool Blue, Orange Topaze and Cassis from the Pinterest Palette 2026, plus pink with burgundy for Borrel. In a category, that colour is the base: the background takes the bold colour, the pages a pastel of the same hue, and the text a dark shade of it (every pair is at least 4.5:1 contrast).
 - With no category selected you see the home spread: the title page and a table of contents with search (by name, tag or ingredient).
 - You can tap ingredients and steps to tick them off while cooking. The − / + buttons change the number of servings and scale the amounts.
 - Every recipe has its own link (`index.html#/<slug>`) and can be printed.
@@ -19,7 +20,7 @@
    python3 build.py
    ```
 
-4. Open `index.html` in a browser, or reload it.
+4. Open `index.html` in a browser, or reload it. (In the Claude desktop app, the `site` entry in `.claude/launch.json` serves it at http://localhost:8765 for the browser pane.)
 
 The build uses only Python's standard library and writes everything into `recipes.js`. Because the recipes are a plain script file, the site also works when you open it straight from disk (`file://`), and you can host it anywhere static, such as GitHub Pages. Remember to commit `recipes.js` after building.
 

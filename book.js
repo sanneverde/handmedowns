@@ -1,12 +1,15 @@
 /* Hand Me Downs · the book
-   Views: home (title page + table of contents), a recipe (left: ingredients,
-   right: steps), or a chapter page for a category that has no recipes yet. */
+   The book is a linear sequence of spreads ("views"):
+     home (title page + table of contents)
+     → for each category: its chapter opening (title page + list of its recipes),
+       followed by its recipes (left: ingredients, right: steps)
+     → recipes without a known category, if any. */
 (function () {
   'use strict';
 
   // The categories, in book order. `name` is what recipes use in their front matter,
-  // `label` is shown on the chip, `slug` is used in the URL (both visible, hence Dutch),
-  // `id` selects the colour in style.css.
+  // `label` is shown in the book, `slug` is used in the URL (both visible, hence Dutch),
+  // `id` selects the colours in style.css.
   const CATEGORIES = [
     { id: 'lunch', name: 'Lunch', label: 'Lunch', slug: 'lunch' },
     { id: 'starter', name: 'Voorgerecht', label: 'Voorgerechten', slug: 'voorgerechten' },
@@ -19,13 +22,22 @@
     const n = String(name || '').trim().toLowerCase();
     return CATEGORIES.find((c) => c.name.toLowerCase() === n || c.label.toLowerCase() === n) || null;
   };
-  const categoryRank = (name) => {
-    const c = categoryOf(name);
-    return c ? CATEGORIES.indexOf(c) : CATEGORIES.length;
-  };
 
-  const recipes = (window.RECIPES || []).slice().sort((a, b) =>
-    categoryRank(a.category) - categoryRank(b.category) || a.title.localeCompare(b.title, 'nl'));
+  const allRecipes = (window.RECIPES || []).slice().sort((a, b) => a.title.localeCompare(b.title, 'nl'));
+  const recipesIn = (c) => allRecipes.filter((r) => categoryOf(r.category) === c);
+
+  // Build the page order of the whole book.
+  const views = [{ kind: 'home', category: null }];
+  for (const c of CATEGORIES) {
+    views.push({ kind: 'chapter', category: c });
+    for (const r of recipesIn(c)) views.push({ kind: 'recipe', recipe: r, category: c });
+  }
+  for (const r of allRecipes.filter((x) => !categoryOf(x.category))) {
+    views.push({ kind: 'recipe', recipe: r, category: null });
+  }
+  views.forEach((v, i) => { v.pos = i; });
+  const chapterOf = (c) => views.find((v) => v.kind === 'chapter' && v.category === c);
+  const recipesInBook = views.filter((v) => v.kind === 'recipe').map((v) => v.recipe);
 
   const $left = document.getElementById('left');
   const $right = document.getElementById('right');
@@ -34,8 +46,6 @@
   const spreadMode = window.matchMedia('(min-width: 900px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // A view's `pos` orders it in the book: 0 = home, n = recipe n (1-based),
-  // n + 0.5 = an empty chapter that sits after recipe n.
   let current = null;
   let turning = false;
   let queued = null;
@@ -63,59 +73,37 @@
     return (whole ? String(whole) : '') + best[1];
   }
 
-  /* ---------- views and URLs ---------- */
-
-  const HOME = { pos: 0 };
-  const isRecipe = (v) => v.pos > 0 && Number.isInteger(v.pos);
-  const recipeAt = (v) => (isRecipe(v) ? recipes[v.pos - 1] : null);
-
-  function viewCategory(v) {
-    if (v.category) return v.category;
-    const r = recipeAt(v);
-    return r ? categoryOf(r.category) : null;
-  }
-
-  function chapterView(c) {
-    const first = recipes.findIndex((r) => categoryOf(r.category) === c);
-    if (first >= 0) return { pos: first + 1 };
-    const before = recipes.filter((r) => categoryRank(r.category) < CATEGORIES.indexOf(c)).length;
-    return { pos: before + 0.5, category: c };
-  }
+  /* ---------- URLs (#/, #/<category>, #/<recipe>) ---------- */
 
   function hashFor(v) {
-    if (v.pos === 0) return '#/';
-    if (v.category) return `#/${v.category.slug}`;
-    return `#/${recipes[v.pos - 1].slug}`;
+    if (v.kind === 'home') return '#/';
+    if (v.kind === 'chapter') return `#/${v.category.slug}`;
+    return `#/${v.recipe.slug}`;
   }
 
   function viewFromHash() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    if (!h) return HOME;
-    const i = recipes.findIndex((r) => r.slug === h);
-    if (i >= 0) return { pos: i + 1 };
-    const c = CATEGORIES.find((cat) => cat.slug === h);
-    return c ? chapterView(c) : HOME;
+    const h = '#/' + decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    return views.find((v) => hashFor(v) === h) || views[0];
   }
 
-  const nextView = (v) => (Math.floor(v.pos) + 1 <= recipes.length ? { pos: Math.floor(v.pos) + 1 } : null);
-  const prevView = (v) => (v.pos > 0 ? { pos: Math.ceil(v.pos) - 1 } : null);
-
-  /* ---------- chapter carousel ---------- */
+  /* ---------- category carousel ---------- */
 
   function renderChapters() {
-    $chapters.innerHTML = CATEGORIES.map((c) =>
-      `<a class="chip" data-category="${c.id}" data-href="${hashFor(chapterView(c))}" href="${hashFor(chapterView(c))}">${esc(c.label)}</a>`).join('');
+    $chapters.innerHTML = CATEGORIES.map((c) => {
+      const href = hashFor(chapterOf(c));
+      return `<a class="chip" data-category="${c.id}" data-href="${href}" href="${href}">${esc(c.label)}</a>`;
+    }).join('');
   }
 
   let chaptersPlaced = false;
 
   function updateChapters() {
-    const active = viewCategory(current);
+    const active = current.category;
     let activeChip = null;
     $chapters.querySelectorAll('.chip').forEach((chip) => {
       const on = !!active && chip.dataset.category === active.id;
       chip.setAttribute('aria-current', String(on));
-      // clicking the open category again closes it and returns to the home spread
+      // another category opens its chapter; the open category again returns home
       chip.setAttribute('href', on ? '#/' : chip.dataset.href);
       if (on) activeChip = chip;
     });
@@ -147,25 +135,31 @@
     return [r.title, r.category, r.from, ...r.tags, ...ingredients].join(' ').toLowerCase();
   }
 
+  function recipeLink(r) {
+    const sub = [r.time, r.from && `van ${r.from}`].filter(Boolean).map(esc).join(' · ');
+    return `<li><a href="#/${esc(r.slug)}">${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}</a></li>`;
+  }
+
   function tocList() {
-    if (!recipes.length) {
+    if (!allRecipes.length) {
       return `<p class="empty">Nog geen recepten. Zet een <code>.md</code>-bestand in <code>recipes/</code> en draai <code>python3 build.py</code>.</p>`;
     }
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = recipes.filter((r) => words.every((w) => searchText(r).includes(w)));
+    const hits = recipesInBook.filter((r) => words.every((w) => searchText(r).includes(w)));
     if (!hits.length) return `<p class="empty">Niets gevonden voor “${esc(query)}”.</p>`;
 
     let html = '';
-    let group = null;
+    let group;
     for (const r of hits) {
       if (r.category !== group) {
-        if (group !== null) html += '</ol>';
+        if (group !== undefined) html += '</ol>';
         group = r.category;
         const c = categoryOf(group);
-        html += `<h3 class="tag"${c ? ` data-category="${c.id}"` : ''}>${esc(c ? c.label : group)}</h3><ol class="toc">`;
+        html += c
+          ? `<a class="tag" data-category="${c.id}" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a><ol class="toc">`
+          : `<p class="tag">${esc(group)}</p><ol class="toc">`;
       }
-      const sub = [r.time, r.from && `van ${r.from}`].filter(Boolean).map(esc).join(' · ');
-      html += `<li><a href="#/${esc(r.slug)}">${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}</a></li>`;
+      html += recipeLink(r);
     }
     return html + '</ol>';
   }
@@ -173,9 +167,19 @@
   function tocPage() {
     return `
       <h2 class="toc-title">Inhoud</h2>
-      ${recipes.length > 1 ? `<label class="search"><span class="label">Zoek op naam of ingrediënt</span>
+      ${allRecipes.length > 1 ? `<label class="search"><span class="label">Zoek op naam of ingrediënt</span>
         <input type="search" data-search value="${esc(query)}" placeholder="bijv. linzen" autocomplete="off"></label>` : ''}
       <div data-toc>${tocList()}</div>`;
+  }
+
+  /* ---------- chapter opening ---------- */
+
+  function chapterContents(c) {
+    const list = recipesIn(c);
+    return `
+      <h2 class="label">In dit hoofdstuk</h2>
+      ${list.length ? `<ol class="toc">${list.map(recipeLink).join('')}</ol>`
+        : '<p class="empty">Hier komen nog recepten.</p>'}`;
   }
 
   /* ---------- recipe pages ---------- */
@@ -209,14 +213,17 @@
     </div>`;
   }
 
-  function recipeLeft(r) {
+  function recipeLeft(r, c) {
     const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`, r.equipment]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
     const origin = r.from
       ? `<div class="origin"><span class="label">Uit de keuken van</span><span class="name">${esc(r.from)}${r.year ? ' · ' + esc(r.year) : ''}</span></div>`
       : '';
+    const tag = c
+      ? `<a class="tag" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a>`
+      : `<p class="tag">${esc(r.category)}</p>`;
     return `
-      <p class="tag">${esc(r.category)}</p>
+      ${tag}
       <h1 class="title">${esc(r.title)}</h1>
       ${meta ? `<ul class="meta">${meta}</ul>` : ''}
       ${origin}
@@ -239,18 +246,17 @@
   /* ---------- spreads ---------- */
 
   function buildSpread(v) {
-    if (v.pos === 0) {
-      return { left: titlePage(), right: tocPage(), leftClass: 'title-page', rightClass: 'toc-page', category: null };
+    if (v.kind === 'home') {
+      return { left: titlePage(), right: tocPage(), leftClass: 'title-page', rightClass: 'toc-page' };
     }
-    if (v.category) {
+    if (v.kind === 'chapter') {
       return {
         left: `<h1 class="chapter-title">${esc(v.category.label)}</h1>`,
-        right: '<p>Hier komen nog recepten.</p>',
-        leftClass: 'chapter-page', rightClass: 'chapter-empty', category: v.category,
+        right: chapterContents(v.category),
+        leftClass: 'chapter-page', rightClass: 'chapter-contents',
       };
     }
-    const r = recipeAt(v);
-    return { left: recipeLeft(r), right: recipeRight(r), leftClass: '', rightClass: '', category: categoryOf(r.category) };
+    return { left: recipeLeft(v.recipe, v.category), right: recipeRight(v.recipe), leftClass: '', rightClass: '' };
   }
 
   function setCategory(el, category) {
@@ -265,20 +271,19 @@
   }
 
   function updateChrome() {
-    document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = !prevView(current); });
-    document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = !nextView(current); });
-    setCategory(document.body, viewCategory(current));
-    const r = recipeAt(current);
-    const c = current.category;
-    document.title = r ? `${r.title} · Hand Me Downs`
-      : c ? `${c.label} · Hand Me Downs` : 'Hand Me Downs · recepten om door te geven';
+    document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = current.pos === 0; });
+    document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = current.pos === views.length - 1; });
+    setCategory(document.body, current.category);
+    document.title = current.kind === 'recipe' ? `${current.recipe.title} · Hand Me Downs`
+      : current.kind === 'chapter' ? `${current.category.label} · Hand Me Downs`
+        : 'Hand Me Downs · recepten om door te geven';
     updateChapters();
   }
 
   function render(v) {
     const s = buildSpread(v);
-    setPage($left, s.left, s.leftClass, s.category);
-    setPage($right, s.right, s.rightClass, s.category);
+    setPage($left, s.left, s.leftClass, v.category);
+    setPage($right, s.right, s.rightClass, v.category);
     current = v;
     updateChrome();
   }
@@ -293,7 +298,7 @@
   }
 
   function turnTo(v) {
-    if (current && v.pos === current.pos) return;
+    if (current && v === current) return;
     if (!current) { render(v); return; }
     if (turning) { queued = v; return; }
     const forward = v.pos > current.pos;
@@ -311,20 +316,21 @@
     }
 
     // Turn a leaf: its front is the page that leaves, its back the page that arrives.
-    const from = buildSpread(current);
+    const fromView = current;
+    const from = buildSpread(fromView);
     const to = buildSpread(v);
     const leaf = document.createElement('div');
     leaf.className = `leaf ${forward ? 'forward' : 'backward'}`;
     const duration = 720;
     leaf.style.setProperty('--turn-duration', duration + 'ms');
     if (forward) {
-      leaf.append(makeFace(from.right, 'right', from.rightClass, 'front-face', from.category),
-        makeFace(to.left, 'left', to.leftClass, 'back-face', to.category));
-      setPage($right, to.right, to.rightClass, to.category);
+      leaf.append(makeFace(from.right, 'right', from.rightClass, 'front-face', fromView.category),
+        makeFace(to.left, 'left', to.leftClass, 'back-face', v.category));
+      setPage($right, to.right, to.rightClass, v.category);
     } else {
-      leaf.append(makeFace(from.left, 'left', from.leftClass, 'front-face', from.category),
-        makeFace(to.right, 'right', to.rightClass, 'back-face', to.category));
-      setPage($left, to.left, to.leftClass, to.category);
+      leaf.append(makeFace(from.left, 'left', from.leftClass, 'front-face', fromView.category),
+        makeFace(to.right, 'right', to.rightClass, 'back-face', v.category));
+      setPage($left, to.left, to.leftClass, v.category);
     }
     $book.append(leaf);
     turning = true;
@@ -335,11 +341,11 @@
       [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${forward ? -180 : 180}deg)` }],
       { duration, easing: 'cubic-bezier(.45,.05,.25,1)' });
     const done = () => {
-      if (forward) setPage($left, to.left, to.leftClass, to.category);
-      else setPage($right, to.right, to.rightClass, to.category);
+      if (forward) setPage($left, to.left, to.leftClass, v.category);
+      else setPage($right, to.right, to.rightClass, v.category);
       leaf.remove();
       turning = false;
-      if (queued !== null) { const q = queued; queued = null; if (q.pos !== current.pos) render(q); }
+      if (queued) { const q = queued; queued = null; if (q !== current) render(q); }
     };
     animation.onfinish = done;
     animation.oncancel = done;
@@ -352,16 +358,18 @@
     else turnTo(v);
   }
 
+  const step = (dir) => goTo(views[current.pos + dir]);
+
   window.addEventListener('hashchange', () => turnTo(viewFromHash()));
 
   /* ---------- interaction ---------- */
 
   document.addEventListener('click', (e) => {
     const nav = e.target.closest('[data-go]');
-    if (nav) { goTo(nav.dataset.go === 'next' ? nextView(current) : prevView(current)); return; }
+    if (nav) { step(nav.dataset.go === 'next' ? 1 : -1); return; }
 
-    const r = recipeAt(current);
-    if (!r) return;
+    if (current.kind !== 'recipe') return;
+    const r = current.recipe;
 
     const stepper = e.target.closest('[data-servings]');
     if (stepper && r.servings) {
@@ -392,8 +400,8 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') goTo(nextView(current));
-    else if (e.key === 'ArrowLeft') goTo(prevView(current));
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
   });
 
   // swipe on phones and tablets
@@ -408,9 +416,7 @@
     const dy = e.changedTouches[0].clientY - touchStart.y;
     const quick = Date.now() - touchStart.t < 600;
     touchStart = null;
-    if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) {
-      goTo(dx < 0 ? nextView(current) : prevView(current));
-    }
+    if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) step(dx < 0 ? 1 : -1);
   }, { passive: true });
 
   renderChapters();

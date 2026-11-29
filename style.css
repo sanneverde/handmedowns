@@ -1,5 +1,5 @@
 /* Hand Me Downs · recipe book
-   Colours: Pinterest Palette 2026 (Wasabi, Cool Blue, Orange Topaze, Cassis) plus Lavendel.
+   Colours: Pinterest Palette 2026 (Wasabi, Cool Blue, Orange Topaze, Cassis) plus Roze & Bordeaux.
    Each category's colour is the base: the desk around the book takes the bold colour,
    the pages a pastel of the same hue, and all text a dark shade of that hue.
    Set through [data-category] on the body (desk), on each page and on each chip.
@@ -49,14 +49,14 @@
 /* Desserts: Cassis */
 [data-category="dessert"] {
   --base: #351E28; --on-base: #EBC3D7;
-  --paper: #F8EAF0; --ink: #351E28; --ink-2: #4A2C3A; --muted: #6B4656;
+  --paper: #F1E8ED; --ink: #351E28; --ink-2: #4A2C3A; --muted: #6B4656;
   --rule: #EAD3DE; --rule-strong: #D7B3C4;
 }
-/* Borrel: Lavendel (new, sits between Cool Blue and Cassis) */
+/* Borrel: pink base with burgundy text */
 [data-category="drinks"] {
-  --base: #B79CF2; --on-base: #241250;
-  --paper: #F1EBFD; --ink: #241250; --ink-2: #33206A; --muted: #55408A;
-  --rule: #DFD3FA; --rule-strong: #C6B2F5;
+  --base: #F48FB8; --on-base: #5C0B2B;
+  --paper: #FFEDF4; --ink: #4D0A25; --ink-2: #631332; --muted: #8A2346;
+  --rule: #F8D0E0; --rule-strong: #EFA9C6;
 }
 
 body[data-category] { --desk: var(--base); --ring: var(--on-base); --chip-edge: rgba(0, 0, 0, 0.12); }
@@ -247,7 +247,9 @@ button { font: inherit; color: inherit; }
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-base) 25%, transparent);
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
 }
+a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
 
 .title {
   margin: 0;
@@ -476,8 +478,8 @@ button { font: inherit; color: inherit; }
   font-weight: 800;
   letter-spacing: -0.05em;
 }
-.chapter-empty { justify-content: center; }
-.chapter-empty p { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--muted); }
+.chapter-contents .label { margin: 0 0 10px; font-weight: 500; }
+.chapter-contents .empty { margin-top: 6px; font-size: 19px; }
 
 /* ---------- Portrait tablet and phone: one page at a time ---------- */
 
@@ -515,8 +517,8 @@ button { font: inherit; color: inherit; }
     border-top: 1px solid var(--rule-strong);
   }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
-  .chapter-empty { padding-top: var(--page-pad) !important; }
-  .chapter-empty::before { display: none !important; }
+  .page.chapter-contents { padding-top: var(--page-pad); }
+  .page.chapter-contents::before { display: none; }
 
   /* the chapter carousel becomes a bar at the bottom of the screen */
   .chapters {
