@@ -1,6 +1,6 @@
 ---
 title: Naan met groenten
-category: Lunch
+category: Hoofdgerecht
 servings: 4
 time:
 kcal:

@@ -248,7 +248,7 @@ window.RECIPES = [
  {
   "slug": "naan-met-groenten",
   "title": "Naan met groenten",
-  "category": "Lunch",
+  "category": "Hoofdgerecht",
   "servings": 4,
   "time": "",
   "kcal": "",
