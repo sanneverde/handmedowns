@@ -1,5 +1,5 @@
 /* Hand me downs · recipe book
-   Colours: Pinterest Palette 2026 (Wasabi, Cool Blue, Orange Topaze, Cassis) plus Roze & Bordeaux.
+   Colours: deep olive for Lunch, Pinterest Palette 2026 (Cool Blue, Orange Topaze, Cassis), and pink & burgundy.
    Each category's colour is the base: the desk around the book takes the bold colour,
    the pages a pastel of the same hue, and all text a dark shade of that hue.
    Set through [data-category] on the body (desk), on each page and on each chip.
@@ -28,11 +28,11 @@
   color-scheme: light;
 }
 
-/* Lunch: Wasabi */
+/* Lunch: deep olive (#3F4900) with pale olive-yellow text */
 [data-category="lunch"] {
-  --base: #E9F056; --on-base: #3A3D0E;
-  --paper: #FAFCD9; --ink: #34370C; --ink-2: #44470F; --muted: #5C5F1F;
-  --rule: #E6EAA3; --rule-strong: #CDD27A;
+  --base: #3F4900; --on-base: #E6EDA0;
+  --paper: #F3F5DF; --ink: #2A3000; --ink-2: #3A4207; --muted: #5A6320;
+  --rule: #E2E6C2; --rule-strong: #C8CE95;
 }
 /* Voorgerechten: Cool Blue */
 [data-category="starter"] {
@@ -61,6 +61,7 @@
 
 body[data-category] { --desk: var(--base); --ring: var(--on-base); --chip-edge: rgba(0, 0, 0, 0.12); }
 body[data-category="dessert"] { --chip-edge: rgba(235, 195, 215, 0.4); }
+body[data-category="lunch"] { --chip-edge: rgba(230, 237, 160, 0.4); }
 
 * { box-sizing: border-box; }
 
