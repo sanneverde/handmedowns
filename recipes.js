@@ -244,6 +244,99 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "romige-spinazielasagne",
+  "title": "Romige spinazielasagne",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "30 min + 30 min oven",
+  "kcal": "940",
+  "by": "Tony & Richard",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "lasagne",
+   "pasta",
+   "gehakt",
+   "spinazie",
+   "mascarpone",
+   "oven"
+  ],
+  "note": "",
+  "intro": "<p>Het geheime ingrediënt van deze supercreamy lasagne? Mascarpone!</p>",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "1 middelgrote ui",
+      "qty": 1.0,
+      "rest": " middelgrote ui"
+     },
+     {
+      "text": "1 teen knoflook",
+      "qty": 1.0,
+      "rest": " teen knoflook"
+     },
+     {
+      "text": "100 g Pecorino Romano",
+      "qty": 100.0,
+      "rest": " g Pecorino Romano"
+     },
+     {
+      "text": "3 el milde olijfolie",
+      "qty": 3.0,
+      "rest": " el milde olijfolie"
+     },
+     {
+      "text": "1 tl gedroogde oregano",
+      "qty": 1.0,
+      "rest": " tl gedroogde oregano"
+     },
+     {
+      "text": "500 g rundergehakt",
+      "qty": 500.0,
+      "rest": " g rundergehakt"
+     },
+     {
+      "text": "400 g tomatenblokjes",
+      "qty": 400.0,
+      "rest": " g tomatenblokjes"
+     },
+     {
+      "text": "2 verse tomaten",
+      "qty": 2.0,
+      "rest": " verse tomaten"
+     },
+     {
+      "text": "250 g verse lasagnebladen",
+      "qty": 250.0,
+      "rest": " g verse lasagnebladen"
+     },
+     {
+      "text": "450 g diepvries bladspinazie in deelblokjes, ontdooid",
+      "qty": 450.0,
+      "rest": " g diepvries bladspinazie in deelblokjes, ontdooid"
+     },
+     {
+      "text": "250 g mascarpone",
+      "qty": 250.0,
+      "rest": " g mascarpone"
+     },
+     {
+      "text": "peper en zout"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Verwarm de oven voor op 200 °C en vet een ovenschaal (ca. 20 × 30 cm) in. Snipper de ui, snijd de knoflook fijn en rasp de Pecorino.",
+   "Verhit de olie in een koekenpan en fruit de ui 4 min. Voeg de knoflook, oregano en het gehakt toe en bak het gehakt rul en goudbruin. Snijd de verse tomaten in stukjes en voeg ze met de tomatenblokjes toe. Laat 5 min. koken en breng op smaak met peper en eventueel zout.",
+   "Maak in de ovenschaal laagjes met steeds ⅓ van de gehaktsaus, ⅓ van de lasagnebladen, ⅓ van de spinazie en ⅓ van de mascarpone. Bestrooi elke laag met peper en eventueel zout.",
+   "Bestrooi met de Pecorino. Dek de schaal af met aluminiumfolie en zet ca. 30 min. in het midden van de oven. Haal na 20 min. de folie eraf."
+  ],
+  "extra": []
+ },
+ {
   "slug": "jacquemousse",
   "title": "Jacquemousse",
   "category": "Dessert",
