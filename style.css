@@ -493,7 +493,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   object-position: 50% 40%;
 }
 
-/* "Random": a round sticker on the corner of the photo, in the colour of a random category */
+/* "Random": a round sticker on the corner of the photo, in a random category colour; opens a random main */
 .random-pick {
   position: absolute;
   right: -14px;
