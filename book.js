@@ -330,7 +330,32 @@
       : current.kind === 'chapter' ? `${current.category.label} · Hand me downs`
         : current.kind === 'cook' ? `${current.name} · Hand me downs` : 'Hand me downs';
     updateChapters();
+    updateWakeLock();
   }
+
+  // Keep the screen from dimming while a recipe is open, so it stays readable while cooking.
+  // Browsers drop the lock when the tab is hidden, so it is requested again on return.
+  let wakeLock = null;
+  let wakeLockBusy = false;
+  async function updateWakeLock() {
+    if (!('wakeLock' in navigator) || wakeLockBusy) return;
+    const wanted = current && current.kind === 'recipe' && document.visibilityState === 'visible';
+    wakeLockBusy = true;
+    try {
+      if (wanted && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!wanted && wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+      }
+    } catch (err) {
+      wakeLock = null;   // not allowed right now (e.g. low battery); the next tap or page tries again
+    } finally {
+      wakeLockBusy = false;
+    }
+  }
+  document.addEventListener('visibilitychange', updateWakeLock);
 
   function render(v) {
     const s = buildSpread(v);
@@ -423,6 +448,7 @@
   /* ---------- interaction ---------- */
 
   document.addEventListener('click', (e) => {
+    updateWakeLock();   // some browsers only grant the lock after a tap
     const nav = e.target.closest('[data-go]');
     if (nav) { step(nav.dataset.go === 'next' ? 1 : -1); return; }
 
