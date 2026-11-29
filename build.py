@@ -173,8 +173,6 @@ def read_recipe(path):
         "kcal": meta.get("kcal", ""),
         "from": meta.get("from", ""),
         "year": meta.get("year", ""),
-        "source": meta.get("source", ""),
-        "source_url": meta.get("source_url", ""),
         "equipment": meta.get("equipment", ""),
         "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
         "note": inline(meta.get("note", "")),

@@ -6,8 +6,6 @@ time: 25 min
 kcal: 800
 from:
 year:
-source: Allerhande
-source_url: https://www.ah.nl/allerhande/recept/R-R1190721/gele-curry-met-linzen-puntpaprika-en-kip
 equipment: hapjespan of wok
 tags: curry, kip, linzen, doordeweeks
 note: sambal apart erbij, dan kiest iedereen zelf hoe pittig!

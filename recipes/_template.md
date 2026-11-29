@@ -10,8 +10,6 @@ time: 30 min
 kcal:
 from: Oma Jo
 year: 1987
-source:
-source_url:
 equipment: grote pan
 tags: soep, winter
 note: een handgeschreven krabbel in de kantlijn
