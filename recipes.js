@@ -915,6 +915,108 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "tonijndip-met-aiolisausje-chipotle-en-naturel-chips",
+  "title": "Tonijndip met aiolisausje, chipotle en naturel chips",
+  "category": "Borrel",
+  "servings": null,
+  "time": "",
+  "kcal": "",
+  "by": "San",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "tonijn",
+   "tartaar",
+   "dip",
+   "borrel",
+   "chips"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "Voor de tonijntartaar",
+    "items": [
+     {
+      "text": "200 g tonijnfilet, in blokjes",
+      "qty": 200.0,
+      "rest": " g tonijnfilet, in blokjes"
+     },
+     {
+      "text": "1 el extra vergine olijfolie",
+      "qty": 1.0,
+      "rest": " el extra vergine olijfolie"
+     },
+     {
+      "text": "handvol bieslook, fijngesneden"
+     },
+     {
+      "text": "1 tl kappertjes",
+      "qty": 1.0,
+      "rest": " tl kappertjes"
+     },
+     {
+      "text": "1 tl grove mosterd",
+      "qty": 1.0,
+      "rest": " tl grove mosterd"
+     },
+     {
+      "text": "peper en zout"
+     }
+    ]
+   },
+   {
+    "heading": "Voor het sausje",
+    "items": [
+     {
+      "text": "75 ml crème fraîche",
+      "qty": 75.0,
+      "rest": " ml crème fraîche"
+     },
+     {
+      "text": "2 el aioli",
+      "qty": 2.0,
+      "rest": " el aioli"
+     },
+     {
+      "text": "1 el chipotle",
+      "qty": 1.0,
+      "rest": " el chipotle"
+     },
+     {
+      "text": "¼ citroen (sap en rasp)",
+      "qty": 0.25,
+      "rest": " citroen (sap en rasp)"
+     },
+     {
+      "text": "1 el honing",
+      "qty": 1.0,
+      "rest": " el honing"
+     },
+     {
+      "text": "1 el sriracha",
+      "qty": 1.0,
+      "rest": " el sriracha"
+     }
+    ]
+   },
+   {
+    "heading": "Extra",
+    "items": [
+     {
+      "text": "naturel chips"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Gebruik verse tonijn van sushikwaliteit, want hij wordt rauw gegeten. Snijd de tonijn in kleine blokjes en meng met de olijfolie, bieslook, kappertjes en mosterd. Breng op smaak met peper en zout en zet koud weg.",
+   "Roer de crème fraîche, aioli, chipotle, het citroensap en de rasp, honing en sriracha tot een glad sausje.",
+   "Strijk het sausje uit over een bord of schaal en schep de tonijntartaar erop. Serveer met naturel chips om mee te dippen."
+  ],
+  "extra": []
+ },
+ {
   "slug": "vitello-tonnato",
   "title": "Vitello tonnato",
   "category": "Voorgerecht",
