@@ -1,5 +1,5 @@
 ---
-title: Loaded sweet potatoes with tahini butter sauce
+title: Gevulde zoete aardappelen met tahinibotersaus
 category: Hoofdgerecht
 servings: 4
 time:
