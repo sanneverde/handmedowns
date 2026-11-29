@@ -28,7 +28,7 @@
     Margot: 'images/margot.jpg',
     Vera: 'images/vera.jpg',
     Laura: '',
-    'Tony & Richard': '',
+    'Tony & Richard': 'images/tony-richard.jpg',
     Annabelle: '',
     'Ronald & Cis': '',
     Iris: '',
