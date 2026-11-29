@@ -243,7 +243,7 @@
   }
 
   function recipeLeft(r, c) {
-    const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`]
+    const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal`]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
     // Who the recipe is from, with a small photo; links to all their recipes.
     const cook = cookOf(cookName(r));
