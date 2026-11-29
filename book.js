@@ -22,6 +22,7 @@
   // A recipe's own `photo:` field overrides this.
   const PHOTOS = {
     San: 'images/san.jpg',
+    Margot: 'images/margot.jpg',
   };
 
   const categoryOf = (name) => {
