@@ -1,27 +1,29 @@
 /* Hand Me Downs · the book
-   Spread 0 = title page + table of contents; spread n = recipe n
-   (left page: ingredients, right page: steps). */
+   Views: home (title page + table of contents), a recipe (left: ingredients,
+   right: steps), or a chapter page for a category that has no recipes yet. */
 (function () {
   'use strict';
 
-  // Category order; these are always shown in the chapter carousel (values are visible, hence Dutch).
-  const CORE_CATEGORIES = ['Ontbijt', 'Lunch', 'Voorgerecht', 'Soep', 'Hoofdgerecht', 'Bijgerecht', 'Dessert', 'Bakken'];
-  const CATEGORY_ORDER = ['Ontbijt', 'Lunch', 'Borrel', 'Voorgerecht', 'Soep', 'Salade', 'Hoofdgerecht',
-    'Bijgerecht', 'Saus', 'Dessert', 'Bakken', 'Drinken', 'Overig'];
-
-  // Colour themes (see style.css); labels are visible, hence Dutch.
-  const THEMES = [
-    { id: 'cherry', label: 'Kers', swatch: '#D7262E' },
-    { id: 'tangerine', label: 'Mandarijn', swatch: '#F26B1D' },
-    { id: 'pickle', label: 'Augurk', swatch: '#2E6B4F' },
-    { id: 'mustard', label: 'Mosterd', swatch: '#C9952B' },
-    { id: 'cast-iron', label: 'Gietijzer', swatch: '#1B1B1B' },
+  // The categories, in book order. `name` is what recipes use in their front matter,
+  // `label` is shown on the chip, `slug` is used in the URL (both visible, hence Dutch),
+  // `id` selects the colour in style.css.
+  const CATEGORIES = [
+    { id: 'lunch', name: 'Lunch', label: 'Lunch', slug: 'lunch' },
+    { id: 'starter', name: 'Voorgerecht', label: 'Voorgerechten', slug: 'voorgerechten' },
+    { id: 'main', name: 'Hoofdgerecht', label: 'Hoofdgerechten', slug: 'hoofdgerechten' },
+    { id: 'dessert', name: 'Dessert', label: 'Desserts', slug: 'desserts' },
+    { id: 'drinks', name: 'Borrel', label: 'Borrel', slug: 'borrel' },
   ];
 
-  const categoryRank = (c) => {
-    const i = CATEGORY_ORDER.indexOf(c);
-    return i < 0 ? CATEGORY_ORDER.length - 1 : i;
+  const categoryOf = (name) => {
+    const n = String(name || '').trim().toLowerCase();
+    return CATEGORIES.find((c) => c.name.toLowerCase() === n || c.label.toLowerCase() === n) || null;
   };
+  const categoryRank = (name) => {
+    const c = categoryOf(name);
+    return c ? CATEGORIES.indexOf(c) : CATEGORIES.length;
+  };
+
   const recipes = (window.RECIPES || []).slice().sort((a, b) =>
     categoryRank(a.category) - categoryRank(b.category) || a.title.localeCompare(b.title, 'nl'));
 
@@ -32,7 +34,9 @@
   const spreadMode = window.matchMedia('(min-width: 900px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let current = -1;
+  // A view's `pos` orders it in the book: 0 = home, n = recipe n (1-based),
+  // n + 0.5 = an empty chapter that sits after recipe n.
+  let current = null;
   let turning = false;
   let queued = null;
   let query = '';
@@ -44,7 +48,6 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const stripTags = (s) => String(s ?? '').replace(/<[^>]*>/g, '');
-  const pad2 = (n) => String(n).padStart(2, '0');
   const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // Format an amount: whole numbers from 10 up, kitchen fractions below.
@@ -60,33 +63,60 @@
     return (whole ? String(whole) : '') + best[1];
   }
 
-  const currentTheme = () => document.documentElement.dataset.theme || THEMES[0].id;
+  /* ---------- views and URLs ---------- */
+
+  const HOME = { pos: 0 };
+  const isRecipe = (v) => v.pos > 0 && Number.isInteger(v.pos);
+  const recipeAt = (v) => (isRecipe(v) ? recipes[v.pos - 1] : null);
+
+  function viewCategory(v) {
+    if (v.category) return v.category;
+    const r = recipeAt(v);
+    return r ? categoryOf(r.category) : null;
+  }
+
+  function chapterView(c) {
+    const first = recipes.findIndex((r) => categoryOf(r.category) === c);
+    if (first >= 0) return { pos: first + 1 };
+    const before = recipes.filter((r) => categoryRank(r.category) < CATEGORIES.indexOf(c)).length;
+    return { pos: before + 0.5, category: c };
+  }
+
+  function hashFor(v) {
+    if (v.pos === 0) return '#/';
+    if (v.category) return `#/${v.category.slug}`;
+    return `#/${recipes[v.pos - 1].slug}`;
+  }
+
+  function viewFromHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    if (!h) return HOME;
+    const i = recipes.findIndex((r) => r.slug === h);
+    if (i >= 0) return { pos: i + 1 };
+    const c = CATEGORIES.find((cat) => cat.slug === h);
+    return c ? chapterView(c) : HOME;
+  }
+
+  const nextView = (v) => (Math.floor(v.pos) + 1 <= recipes.length ? { pos: Math.floor(v.pos) + 1 } : null);
+  const prevView = (v) => (v.pos > 0 ? { pos: Math.ceil(v.pos) - 1 } : null);
 
   /* ---------- chapter carousel ---------- */
 
   function renderChapters() {
-    const present = recipes.map((r) => r.category);
-    const categories = [...new Set([...CORE_CATEGORIES, ...present])]
-      .sort((a, b) => categoryRank(a) - categoryRank(b));
-    const chips = [`<a class="chip" href="#inhoud" data-chapter="">Inhoud</a>`];
-    for (const c of categories) {
-      const first = recipes.find((r) => r.category === c);
-      chips.push(first
-        ? `<a class="chip" href="#/${esc(first.slug)}" data-chapter="${esc(c)}">${esc(c)}</a>`
-        : `<span class="chip is-empty" title="Nog geen recepten">${esc(c)}</span>`);
-    }
-    $chapters.innerHTML = chips.join('');
+    $chapters.innerHTML = CATEGORIES.map((c) =>
+      `<a class="chip" data-category="${c.id}" data-href="${hashFor(chapterView(c))}" href="${hashFor(chapterView(c))}">${esc(c.label)}</a>`).join('');
   }
 
   let chaptersPlaced = false;
 
   function updateChapters() {
-    const r = recipes[current - 1];
-    const active = r ? r.category : '';
+    const active = viewCategory(current);
     let activeChip = null;
-    $chapters.querySelectorAll('[data-chapter]').forEach((chip) => {
-      const on = chip.dataset.chapter === active;
+    $chapters.querySelectorAll('.chip').forEach((chip) => {
+      const on = !!active && chip.dataset.category === active.id;
       chip.setAttribute('aria-current', String(on));
+      // clicking the open category again closes it and returns to the home spread
+      chip.setAttribute('href', on ? '#/' : chip.dataset.href);
       if (on) activeChip = chip;
     });
     if (activeChip && $chapters.scrollWidth > $chapters.clientWidth) {
@@ -104,20 +134,12 @@
     e.preventDefault();
   }, { passive: false });
 
-  /* ---------- title page and table of contents ---------- */
-
-  function themePicker() {
-    const active = currentTheme();
-    const buttons = THEMES.map((t) =>
-      `<button type="button" class="swatch" data-theme-pick="${t.id}" aria-pressed="${t.id === active}"><span class="dot" style="background:${t.swatch}"></span>${esc(t.label)}</button>`).join('');
-    return `<div class="theme-picker"><span class="label">Kleur</span><div class="swatches">${buttons}</div></div>`;
-  }
+  /* ---------- home: title page and table of contents ---------- */
 
   function titlePage() {
     return `
       <h1 class="book-title">Hand Me Downs</h1>
-      <p class="subtitle">Recepten om door te geven.</p>
-      ${themePicker()}`;
+      <p class="subtitle">Recepten om door te geven.</p>`;
   }
 
   function searchText(r) {
@@ -134,12 +156,13 @@
     if (!hits.length) return `<p class="empty">Niets gevonden voor “${esc(query)}”.</p>`;
 
     let html = '';
-    let category = null;
+    let group = null;
     for (const r of hits) {
-      if (r.category !== category) {
-        if (category !== null) html += '</ol>';
-        category = r.category;
-        html += `<h3 class="category">${esc(category)}</h3><ol class="toc">`;
+      if (r.category !== group) {
+        if (group !== null) html += '</ol>';
+        group = r.category;
+        const c = categoryOf(group);
+        html += `<h3 class="tag"${c ? ` data-category="${c.id}"` : ''}>${esc(c ? c.label : group)}</h3><ol class="toc">`;
       }
       const sub = [r.time, r.from && `van ${r.from}`].filter(Boolean).map(esc).join(' · ');
       html += `<li><a href="#/${esc(r.slug)}">${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}</a></li>`;
@@ -193,7 +216,7 @@
       ? `<div class="origin"><span class="label">Uit de keuken van</span><span class="name">${esc(r.from)}${r.year ? ' · ' + esc(r.year) : ''}</span></div>`
       : '';
     return `
-      <p class="kicker">${esc(r.category)}</p>
+      <p class="tag">${esc(r.category)}</p>
       <h1 class="title">${esc(r.title)}</h1>
       ${meta ? `<ul class="meta">${meta}</ul>` : ''}
       ${origin}
@@ -213,55 +236,74 @@
       ${r.note ? `<p class="note">← ${r.note}</p>` : ''}`;
   }
 
-  function buildSpread(i) {
-    if (i === 0) return { left: titlePage(), right: tocPage(), leftClass: 'title-page', rightClass: 'toc-page' };
-    const r = recipes[i - 1];
-    return { left: recipeLeft(r), right: recipeRight(r), leftClass: '', rightClass: '' };
+  /* ---------- spreads ---------- */
+
+  function buildSpread(v) {
+    if (v.pos === 0) {
+      return { left: titlePage(), right: tocPage(), leftClass: 'title-page', rightClass: 'toc-page', category: null };
+    }
+    if (v.category) {
+      return {
+        left: `<h1 class="chapter-title">${esc(v.category.label)}</h1>`,
+        right: '<p>Hier komen nog recepten.</p>',
+        leftClass: 'chapter-page', rightClass: 'chapter-empty', category: v.category,
+      };
+    }
+    const r = recipeAt(v);
+    return { left: recipeLeft(r), right: recipeRight(r), leftClass: '', rightClass: '', category: categoryOf(r.category) };
   }
 
-  /* ---------- rendering and page turning ---------- */
+  function setCategory(el, category) {
+    if (category) el.dataset.category = category.id;
+    else delete el.dataset.category;
+  }
 
-  function setPage(el, html, extraClass) {
+  function setPage(el, html, extraClass, category) {
     el.innerHTML = html;
     el.className = `page ${el === $left ? 'left' : 'right'} ${extraClass}`.trim();
+    setCategory(el, category);
   }
 
   function updateChrome() {
-    document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = current <= 0; });
-    document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = current >= recipes.length; });
-    const r = recipes[current - 1];
-    document.title = r ? `${r.title} · Hand Me Downs` : 'Hand Me Downs · recepten om door te geven';
+    document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = !prevView(current); });
+    document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = !nextView(current); });
+    setCategory(document.body, viewCategory(current));
+    const r = recipeAt(current);
+    const c = current.category;
+    document.title = r ? `${r.title} · Hand Me Downs`
+      : c ? `${c.label} · Hand Me Downs` : 'Hand Me Downs · recepten om door te geven';
     updateChapters();
   }
 
-  function render(i) {
-    const s = buildSpread(i);
-    setPage($left, s.left, s.leftClass);
-    setPage($right, s.right, s.rightClass);
-    current = i;
+  function render(v) {
+    const s = buildSpread(v);
+    setPage($left, s.left, s.leftClass, s.category);
+    setPage($right, s.right, s.rightClass, s.category);
+    current = v;
     updateChrome();
   }
 
-  function makeFace(html, side, extraClass, faceClass) {
+  function makeFace(html, side, extraClass, faceClass, category) {
     const el = document.createElement('section');
     el.className = `page ${side} ${extraClass} ${faceClass}`;
     el.setAttribute('aria-hidden', 'true');
+    setCategory(el, category);
     el.innerHTML = html;
     return el;
   }
 
-  function turnTo(i) {
-    if (i === current) return;
-    if (current < 0) { render(i); return; }
-    if (turning) { queued = i; return; }
-    const forward = i > current;
+  function turnTo(v) {
+    if (current && v.pos === current.pos) return;
+    if (!current) { render(v); return; }
+    if (turning) { queued = v; return; }
+    const forward = v.pos > current.pos;
     const bookTop = $book.getBoundingClientRect().top + window.scrollY;
     if (window.scrollY > bookTop - 16) window.scrollTo({ top: Math.max(0, bookTop - 16) });
 
-    if (reducedMotion.matches) { render(i); return; }
+    if (reducedMotion.matches) { render(v); return; }
 
     if (!spreadMode.matches) {
-      render(i);
+      render(v);
       $book.animate(
         [{ opacity: 0, transform: `translateX(${forward ? 28 : -28}px)` }, { opacity: 1, transform: 'none' }],
         { duration: 260, easing: 'ease-out' });
@@ -270,73 +312,55 @@
 
     // Turn a leaf: its front is the page that leaves, its back the page that arrives.
     const from = buildSpread(current);
-    const to = buildSpread(i);
+    const to = buildSpread(v);
     const leaf = document.createElement('div');
     leaf.className = `leaf ${forward ? 'forward' : 'backward'}`;
     const duration = 720;
     leaf.style.setProperty('--turn-duration', duration + 'ms');
     if (forward) {
-      leaf.append(makeFace(from.right, 'right', from.rightClass, 'front-face'),
-        makeFace(to.left, 'left', to.leftClass, 'back-face'));
-      setPage($right, to.right, to.rightClass);
+      leaf.append(makeFace(from.right, 'right', from.rightClass, 'front-face', from.category),
+        makeFace(to.left, 'left', to.leftClass, 'back-face', to.category));
+      setPage($right, to.right, to.rightClass, to.category);
     } else {
-      leaf.append(makeFace(from.left, 'left', from.leftClass, 'front-face'),
-        makeFace(to.right, 'right', to.rightClass, 'back-face'));
-      setPage($left, to.left, to.leftClass);
+      leaf.append(makeFace(from.left, 'left', from.leftClass, 'front-face', from.category),
+        makeFace(to.right, 'right', to.rightClass, 'back-face', to.category));
+      setPage($left, to.left, to.leftClass, to.category);
     }
     $book.append(leaf);
     turning = true;
-    current = i;
+    current = v;
     updateChrome();
 
     const animation = leaf.animate(
       [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${forward ? -180 : 180}deg)` }],
       { duration, easing: 'cubic-bezier(.45,.05,.25,1)' });
     const done = () => {
-      if (forward) setPage($left, to.left, to.leftClass);
-      else setPage($right, to.right, to.rightClass);
+      if (forward) setPage($left, to.left, to.leftClass, to.category);
+      else setPage($right, to.right, to.rightClass, to.category);
       leaf.remove();
       turning = false;
-      if (queued !== null) { const q = queued; queued = null; if (q !== current) render(q); }
+      if (queued !== null) { const q = queued; queued = null; if (q.pos !== current.pos) render(q); }
     };
     animation.onfinish = done;
     animation.oncancel = done;
   }
 
-  /* ---------- URL hash (#/slug) ---------- */
-
-  function indexFromHash() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    if (!h || h === 'inhoud') return 0;
-    const i = recipes.findIndex((r) => r.slug === h);
-    return i < 0 ? 0 : i + 1;
-  }
-
-  function goTo(i) {
-    i = Math.max(0, Math.min(recipes.length, i));
-    const hash = i === 0 ? '#inhoud' : `#/${recipes[i - 1].slug}`;
+  function goTo(v) {
+    if (!v) return;
+    const hash = hashFor(v);
     if (location.hash !== hash) location.hash = hash;
-    else turnTo(i);
+    else turnTo(v);
   }
 
-  window.addEventListener('hashchange', () => turnTo(indexFromHash()));
+  window.addEventListener('hashchange', () => turnTo(viewFromHash()));
 
   /* ---------- interaction ---------- */
 
   document.addEventListener('click', (e) => {
     const nav = e.target.closest('[data-go]');
-    if (nav) { goTo(current + (nav.dataset.go === 'next' ? 1 : -1)); return; }
+    if (nav) { goTo(nav.dataset.go === 'next' ? nextView(current) : prevView(current)); return; }
 
-    const pick = e.target.closest('[data-theme-pick]');
-    if (pick) {
-      document.documentElement.dataset.theme = pick.dataset.themePick;
-      try { localStorage.setItem('theme', pick.dataset.themePick); } catch (err) { /* storage unavailable */ }
-      document.querySelectorAll('[data-theme-pick]').forEach((b) =>
-        b.setAttribute('aria-pressed', String(b.dataset.themePick === pick.dataset.themePick)));
-      return;
-    }
-
-    const r = recipes[current - 1];
+    const r = recipeAt(current);
     if (!r) return;
 
     const stepper = e.target.closest('[data-servings]');
@@ -368,8 +392,8 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') goTo(current + 1);
-    else if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(nextView(current));
+    else if (e.key === 'ArrowLeft') goTo(prevView(current));
   });
 
   // swipe on phones and tablets
@@ -384,9 +408,12 @@
     const dy = e.changedTouches[0].clientY - touchStart.y;
     const quick = Date.now() - touchStart.t < 600;
     touchStart = null;
-    if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) goTo(current + (dx < 0 ? 1 : -1));
+    if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) {
+      goTo(dx < 0 ? nextView(current) : prevView(current));
+    }
   }, { passive: true });
 
   renderChapters();
-  render(indexFromHash());
+  render(viewFromHash());
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
 })();

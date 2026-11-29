@@ -1,82 +1,31 @@
 /* Hand Me Downs · recipe book
-   Colour themes are built from the "Hand-Me-Downs" and "Seconds" mood boards.
-   Each theme only overrides the custom properties below. */
-
-:root,
-:root[data-theme="cherry"] {
-  --desk: #D7262E;            /* bold background around the book */
-  --desk-text: #FFF6E9;       /* text and chip outlines on the desk */
-  --chip-border: rgba(255, 246, 233, 0.55);
-  --chip-active-bg: #FFF6E9;
-  --chip-active-text: #1B1B1B;
-  --arrow-bg: #FFF6E9;
-  --arrow-text: #1B1B1B;
-
-  --paper: #FFF6E9;
-  --ink: #1B1B1B;
-  --ink-2: #3D3630;
-  --muted: #5C5248;
-  --rule: #EAD9C2;
-  --rule-strong: #D3BC9C;
-  --accent: #B01E25;          /* text-safe accent on paper */
-  --accent-fill: #D7262E;     /* bold fills on paper */
-  --accent-fill-text: #FFFFFF;
-}
-
-:root[data-theme="tangerine"] {
-  --desk: #F26B1D;
-  --desk-text: #1B1B1B;
-  --chip-border: rgba(27, 27, 27, 0.45);
-  --chip-active-bg: #1B1B1B;
-  --chip-active-text: #FFF6E9;
-  --arrow-bg: #1B1B1B;
-  --arrow-text: #FFF6E9;
-  --accent: #B01E25;
-  --accent-fill: #F26B1D;
-  --accent-fill-text: #1B1B1B;
-}
-
-:root[data-theme="pickle"] {
-  --desk: #2E6B4F;
-  --desk-text: #FFF6E9;
-  --chip-border: rgba(255, 246, 233, 0.5);
-  --chip-active-bg: #F26B1D;
-  --chip-active-text: #1B1B1B;
-  --arrow-bg: #FFF6E9;
-  --arrow-text: #1B1B1B;
-  --accent: #2E6B4F;
-  --accent-fill: #F26B1D;
-  --accent-fill-text: #1B1B1B;
-}
-
-:root[data-theme="mustard"] {
-  --desk: #C9952B;
-  --desk-text: #1B1B1B;
-  --chip-border: rgba(27, 27, 27, 0.4);
-  --chip-active-bg: #B5452E;
-  --chip-active-text: #FFF6E9;
-  --arrow-bg: #FFFCF4;
-  --arrow-text: #1B1B1B;
-  --paper: #FFFCF4;
-  --accent: #9C3A26;
-  --accent-fill: #B5452E;
-  --accent-fill-text: #FFF6E9;
-}
-
-:root[data-theme="cast-iron"] {
-  --desk: #1B1B1B;
-  --desk-text: #FFF6E9;
-  --chip-border: rgba(255, 246, 233, 0.4);
-  --chip-active-bg: #D7262E;
-  --chip-active-text: #FFFFFF;
-  --arrow-bg: #FFF6E9;
-  --arrow-text: #1B1B1B;
-  --accent: #B01E25;
-  --accent-fill: #D7262E;
-  --accent-fill-text: #FFFFFF;
-}
+   Colours: Pinterest Palette 2026 (Wasabi, Orange Topaze, Cool Blue, Cassis, Vert Sauge).
+   Each category has one colour, set through [data-category] on the body (desk),
+   on each page and on each chapter chip. */
 
 :root {
+  --wasabi: #E9F056;
+  --orange-topaze: #FF5C34;
+  --cool-blue: #D7EFFF;
+  --cassis: #351E28;
+  --vert-sauge: #AEB8A0;
+  --cassis-light: #FFF4F0;   /* text on Cassis */
+
+  /* home: neutral desk, Cassis accents */
+  --fill: var(--cassis);
+  --fill-text: var(--cassis-light);
+  --desk: #EFECE4;
+  --desk-text: var(--cassis);
+  --ring: var(--cassis);
+  --chip-edge: rgba(53, 30, 40, 0.18);
+
+  --paper: #FFFDF8;
+  --ink: var(--cassis);
+  --ink-2: #4A3640;
+  --muted: #6E5A63;
+  --rule: #E6E0D6;
+  --rule-strong: #CFC6B8;
+
   --sans: 'Bricolage Grotesque', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
@@ -84,6 +33,17 @@
   --chapters-height: 76px;
   color-scheme: light;
 }
+
+/* Text colours follow the palette cards (dark olive on Wasabi, deep rust on Orange Topaze,
+   slate on Cool Blue, lilac on Cassis, forest on Vert Sauge), tuned for 4.5:1 contrast. */
+[data-category="lunch"]   { --fill: var(--wasabi);        --fill-text: #4B5016; }
+[data-category="starter"] { --fill: var(--cool-blue);     --fill-text: #3D5A6E; }
+[data-category="main"]    { --fill: var(--orange-topaze); --fill-text: #4E1406; }
+[data-category="dessert"] { --fill: var(--cassis);        --fill-text: #D9A7C1; }
+[data-category="drinks"]  { --fill: var(--vert-sauge);    --fill-text: #2E3A22; }
+
+body[data-category] { --desk: var(--fill); --desk-text: var(--fill-text); --ring: var(--fill-text); }
+body[data-category="dessert"] { --chip-edge: rgba(217, 167, 193, 0.4); }
 
 * { box-sizing: border-box; }
 
@@ -98,13 +58,13 @@ body {
   line-height: 1.5;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  transition: background-color 0.25s;
 }
+/* fade the desk colour only after the first render, so a page never loads mid-fade */
+body.is-ready, body.is-ready .chapters { transition: background-color 0.3s; }
 
-a { color: var(--accent); }
+a { color: var(--ink); }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid #2F4A6B; outline-offset: 2px; border-radius: 4px; }
-.chapters :focus-visible, .arrow:focus-visible { outline-color: var(--desk-text); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- Chapter carousel ---------- */
 
@@ -116,24 +76,28 @@ button { font: inherit; color: inherit; }
 
 .chapter-track {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--chip-border) transparent;
-  padding-bottom: 6px;
+  scrollbar-width: none;
+  padding: 6px 4px;
 }
+.chapter-track::-webkit-scrollbar { display: none; }
+/* centred while it fits, still scrollable from the first chip when it doesn't */
+.chapter-track > :first-child { margin-left: auto; }
+.chapter-track > :last-child { margin-right: auto; }
 
 .chip {
   flex: none;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
-  border: 1.5px solid var(--chip-border);
+  padding: 0 20px;
+  border: 1.5px solid var(--chip-edge);
   border-radius: 999px;
-  color: var(--desk-text);
+  background: var(--fill);
+  color: var(--fill-text);
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 500;
@@ -141,15 +105,10 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
-a.chip:hover { border-color: var(--desk-text); }
-.chip[aria-current="true"] {
-  background: var(--chip-active-bg);
-  border-color: var(--chip-active-bg);
-  color: var(--chip-active-text);
-}
-.chip.is-empty { opacity: 0.5; border-style: dashed; }
+.chip:hover { transform: translateY(-1px); }
+.chip[aria-current="true"] { box-shadow: 0 0 0 3px var(--desk), 0 0 0 5px var(--ring); }
 
 /* ---------- Desk and book ---------- */
 
@@ -171,7 +130,7 @@ a.chip:hover { border-color: var(--desk-text); }
   grid-template-columns: 1fr 1fr;
   perspective: 2600px;
   border-radius: 10px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 44px rgba(53, 30, 40, 0.22);
 }
 
 .page {
@@ -186,12 +145,12 @@ a.chip:hover { border-color: var(--desk-text); }
 
 .page.left {
   border-radius: 10px 2px 2px 10px;
-  background-image: linear-gradient(to left, rgba(60, 40, 20, 0.12), rgba(60, 40, 20, 0) 48px);
+  background-image: linear-gradient(to left, rgba(53, 30, 40, 0.1), rgba(53, 30, 40, 0) 48px);
 }
 
 .page.right {
   border-radius: 2px 10px 10px 2px;
-  background-image: linear-gradient(to right, rgba(60, 40, 20, 0.12), rgba(60, 40, 20, 0) 48px);
+  background-image: linear-gradient(to right, rgba(53, 30, 40, 0.1), rgba(53, 30, 40, 0) 48px);
 }
 
 /* ---------- Arrows ---------- */
@@ -201,15 +160,16 @@ a.chip:hover { border-color: var(--desk-text); }
   height: 52px;
   border-radius: 50%;
   border: 0;
-  background: var(--arrow-bg);
-  color: var(--arrow-text);
+  background: var(--paper);
+  color: var(--ink);
   display: grid;
   place-items: center;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(53, 30, 40, 0.15);
   transition: transform 0.15s, opacity 0.15s;
 }
 .arrow:hover:not(:disabled) { transform: scale(1.06); }
-.arrow:disabled { opacity: 0.3; cursor: default; }
+.arrow:disabled { opacity: 0.35; cursor: default; }
 .arrow svg {
   width: 22px; height: 22px;
   fill: none; stroke: currentColor; stroke-width: 2.4;
@@ -242,24 +202,34 @@ a.chip:hover { border-color: var(--desk-text); }
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(60, 40, 20, 0);
+  background: rgba(53, 30, 40, 0);
   animation: shade var(--turn-duration, 700ms) ease-in-out forwards;
   pointer-events: none;
 }
 @keyframes shade {
-  50% { background: rgba(60, 40, 20, 0.12); }
-  100% { background: rgba(60, 40, 20, 0); }
+  50% { background: rgba(53, 30, 40, 0.12); }
+  100% { background: rgba(53, 30, 40, 0); }
 }
 
 /* ---------- Page typography ---------- */
 
-.kicker, .label, .meta, .section-label, .category {
+.label, .meta, .section-label, .tag {
   font-family: var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.kicker { margin: 0 0 14px; font-size: 13px; font-weight: 500; color: var(--accent); }
+.tag {
+  align-self: flex-start;
+  width: fit-content;
+  margin: 0 0 18px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--fill-text);
+  font-size: 12px;
+  font-weight: 500;
+}
 
 .title {
   margin: 0;
@@ -314,7 +284,7 @@ a.chip:hover { border-color: var(--desk-text); }
   margin: 0;
   font-size: 13px;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--ink);
 }
 .right > .section-label:not(:first-child) { margin-top: 34px; }
 .right > .section-label { margin-bottom: 12px; }
@@ -337,12 +307,12 @@ a.chip:hover { border-color: var(--desk-text); }
   cursor: pointer;
   font-size: 18px; line-height: 1;
 }
-.servings button:hover:not(:disabled) { background: var(--accent-fill); color: var(--accent-fill-text); }
+.servings button:hover:not(:disabled) { background: var(--fill); color: var(--fill-text); }
 .servings button:disabled { opacity: 0.3; cursor: default; }
 .servings output { min-width: 5.5em; text-align: center; }
 
 /* ingredients */
-.group { margin: 16px 0 4px; font-size: 15px; font-weight: 600; color: var(--accent); }
+.group { margin: 16px 0 4px; font-size: 15px; font-weight: 600; }
 .ingredients { list-style: none; margin: 0; padding: 0; }
 .ingredients li + li { border-top: 1px dashed var(--rule-strong); }
 .ingredient {
@@ -367,9 +337,9 @@ a.chip:hover { border-color: var(--desk-text); }
   display: grid;
   place-items: center;
 }
-.check svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-fill-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.check svg { width: 12px; height: 12px; fill: none; stroke: var(--fill-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
 .ingredient .qty { font-weight: 600; }
-.ingredient[aria-pressed="true"] .check { background: var(--accent-fill); border-color: var(--accent-fill); }
+.ingredient[aria-pressed="true"] .check { background: var(--fill); }
 .ingredient[aria-pressed="true"] .check svg { opacity: 1; }
 .ingredient[aria-pressed="true"] .item-text { text-decoration: line-through; color: var(--muted); }
 
@@ -393,8 +363,9 @@ a.chip:hover { border-color: var(--desk-text); }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--accent-fill);
-  color: var(--accent-fill-text);
+  background: var(--fill);
+  color: var(--fill-text);
+  box-shadow: inset 0 0 0 1.5px rgba(53, 30, 40, 0.12);
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 500;
@@ -406,7 +377,7 @@ a.chip:hover { border-color: var(--desk-text); }
 .prose { color: var(--ink-2); }
 .prose ul, .prose ol { margin: 0 0 0.8em; padding-left: 1.2em; }
 .prose h4 { margin: 1em 0 0.3em; font-size: 16px; }
-.prose blockquote { margin: 0 0 0.8em; padding-left: 14px; border-left: 2px solid var(--accent-fill); font-style: italic; }
+.prose blockquote { margin: 0 0 0.8em; padding-left: 14px; border-left: 3px solid var(--fill); font-style: italic; }
 
 .note {
   align-self: flex-end;
@@ -416,12 +387,12 @@ a.chip:hover { border-color: var(--desk-text); }
   font-size: 27px;
   line-height: 1.1;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink);
   transform: rotate(-3deg);
   text-align: right;
 }
 
-/* ---------- Title page ---------- */
+/* ---------- Home: title page and table of contents ---------- */
 
 .book-title {
   margin: 0;
@@ -429,29 +400,8 @@ a.chip:hover { border-color: var(--desk-text); }
   line-height: 0.86;
   font-weight: 800;
   letter-spacing: -0.05em;
-  color: var(--accent);
 }
 .subtitle { margin: 20px 0 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--ink-2); }
-
-.theme-picker { margin-top: auto; padding-top: 40px; }
-.theme-picker .label { display: block; margin-bottom: 10px; }
-.swatches { display: flex; flex-wrap: wrap; gap: 10px 14px; }
-.swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px 0 6px;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 999px;
-  background: none;
-  cursor: pointer;
-  font-size: 15px;
-}
-.swatch .dot { width: 28px; height: 28px; border-radius: 50%; }
-.swatch[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
-
-/* ---------- Table of contents ---------- */
 
 .toc-title {
   margin: 0;
@@ -473,25 +423,41 @@ a.chip:hover { border-color: var(--desk-text); }
   color: var(--ink);
   font: inherit;
 }
-.search input::placeholder { color: #857868; }
+.search input::placeholder { color: #8A7880; }
 
-.category { margin: 26px 0 4px; font-size: 12px; font-weight: 500; color: var(--accent); }
+.toc-page .tag { margin: 26px 0 4px; }
 .toc { list-style: none; margin: 0; padding: 0; }
 .toc li + li { border-top: 1px dashed var(--rule-strong); }
 .toc a {
   display: block;
   min-height: 44px;
   padding: 10px 0;
-  color: var(--ink);
   text-decoration: none;
   font-size: 19px;
   font-weight: 600;
   line-height: 1.25;
 }
 .toc a small { display: block; margin-top: 3px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
-.toc a:hover { color: var(--accent); }
+.toc a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .empty { margin: 18px 0 0; color: var(--muted); }
 .empty code { font-family: var(--mono); font-size: 0.9em; background: var(--rule); padding: 1px 5px; border-radius: 4px; }
+
+/* ---------- Chapter page (a category without recipes) ---------- */
+
+.page.chapter-page {
+  background-color: var(--fill);
+  color: var(--fill-text);
+  justify-content: flex-end;
+}
+.chapter-page .chapter-title {
+  margin: 0;
+  font-size: clamp(52px, 7vw, 104px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.chapter-empty { justify-content: center; }
+.chapter-empty p { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--muted); }
 
 /* ---------- Portrait tablet and phone: one page at a time ---------- */
 
@@ -528,7 +494,9 @@ a.chip:hover { border-color: var(--desk-text); }
     margin: 0 0 26px;
     border-top: 1px solid var(--rule-strong);
   }
-  .title-page .theme-picker { padding-top: 28px; }
+  .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
+  .chapter-empty { padding-top: var(--page-pad) !important; }
+  .chapter-empty::before { display: none !important; }
 
   /* the chapter carousel becomes a bar at the bottom of the screen */
   .chapters {
@@ -536,16 +504,11 @@ a.chip:hover { border-color: var(--desk-text); }
     z-index: 10;
     left: 0; right: 0; bottom: 0;
     max-width: none;
-    padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
     background: var(--desk);
-    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 -6px 18px rgba(53, 30, 40, 0.16);
   }
-  .chapter-track {
-    padding: 0 16px;
-    scrollbar-width: none;
-    scroll-padding-inline: 16px;
-  }
-  .chapter-track::-webkit-scrollbar { display: none; }
+  .chapter-track { padding: 6px 16px; scroll-padding-inline: 16px; }
 }
 
 @media (max-width: 420px) {
@@ -561,7 +524,7 @@ a.chip:hover { border-color: var(--desk-text); }
 
 @media print {
   body { background: #fff; padding: 0; font-size: 11pt; }
-  .arrow, .chapters, .servings button, .search, .theme-picker { display: none !important; }
+  .arrow, .chapters, .servings button, .search { display: none !important; }
   .desk { display: block; padding: 0; min-height: 0; }
   .book { box-shadow: none; grid-template-columns: 1fr 1fr; gap: 10mm; max-width: none; }
   .page { min-height: 0; padding: 0; background: none !important; }

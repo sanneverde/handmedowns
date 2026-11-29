@@ -4,14 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hand Me Downs · recepten om door te geven</title>
-<script>
-  // Apply the saved colour theme before first paint (?theme=pickle also works).
-  (function () {
-    var theme = new URLSearchParams(location.search).get('theme');
-    try { theme = theme || localStorage.getItem('theme'); } catch (e) {}
-    if (theme) document.documentElement.dataset.theme = theme;
-  })();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,7 +11,7 @@
 </head>
 <body>
 
-<nav class="chapters" aria-label="Hoofdstukken">
+<nav class="chapters" aria-label="Categorieën">
   <div class="chapter-track" id="chapters"></div>
 </nav>
 

@@ -4,9 +4,8 @@
 
 - On desktop and in landscape on a tablet you see a two-page spread. The left page has the title, intro and ingredients; the right page has the method, tips and a handwritten note. Pages turn with an animation.
 - On phones and in portrait on a tablet you see one page at a time; swipe to turn pages.
-- A horizontally scrollable row of chapters ("Inhoud", "Ontbijt", "Hoofdgerecht", "Dessert", …) jumps to the table of contents or to the first recipe in that category. It sits above the book on desktop and at the bottom of the screen on mobile.
-- The first spread is a title page and a table of contents with search (by name, tag or ingredient). Everything in it is clickable; there are no page numbers.
-- The title page has a colour picker with five themes based on the mood boards: Kers, Mandarijn, Augurk, Mosterd and Gietijzer. The choice is remembered in the browser, and `index.html?theme=pickle` (ids: `cherry`, `tangerine`, `pickle`, `mustard`, `cast-iron`) opens a specific one. Once a favourite is chosen, the picker and the other themes can be removed.
+- A centred, horizontally scrollable row of categories (Lunch, Voorgerechten, Hoofdgerechten, Desserts, Borrel) sits above the book on desktop and at the bottom of the screen on mobile. Each category has its own colour from the Pinterest Palette 2026 (Wasabi, Cool Blue, Orange Topaze, Cassis, Vert Sauge), which also colours the background and accents while you're in it. A category opens at its first recipe, or at a coloured chapter page if it has no recipes yet. Clicking the open category again goes back to the home spread.
+- With no category selected you see the home spread: the title page and a table of contents with search (by name, tag or ingredient).
 - You can tap ingredients and steps to tick them off while cooking. The − / + buttons change the number of servings and scale the amounts.
 - Every recipe has its own link (`index.html#/<slug>`) and can be printed.
 
@@ -30,15 +29,15 @@ The build uses only Python's standard library and writes everything into `recipe
 - `### Heading` inside `## Ingredients` starts an ingredient group (for example "Voor de saus").
 - If you fill in `from`, the page shows "Uit de keuken van …".
 - `tags` are not shown, but they are searchable.
-- Recipes are sorted by category (Ontbijt → Lunch → … → Hoofdgerecht → … → Dessert; see `CATEGORY_ORDER` in `book.js`; `CORE_CATEGORIES` are always shown in the chapter row, even while empty) and then alphabetically. The URL slug is made from the title.
+- `category` must be one of Lunch, Voorgerecht, Hoofdgerecht, Dessert or Borrel (see `CATEGORIES` in `book.js`; the colours are at the top of `style.css`). Recipes are sorted in that order and then alphabetically. The URL slug is made from the title.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | the page |
-| `style.css` | styling; the colour themes are at the top |
-| `book.js` | the book: rendering, page turning, chapters, search, serving scaling, theme picker |
+| `style.css` | styling; the category colours are at the top |
+| `book.js` | the book: rendering, page turning, categories, search, serving scaling |
 | `build.py` | turns `recipes/*.md` into `recipes.js` |
 | `recipes/` | the recipes, one Markdown file each |
 | `recipes.js` | generated; don't edit by hand |

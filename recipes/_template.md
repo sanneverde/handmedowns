@@ -4,6 +4,7 @@
 # Leave a field empty if you don't know it; it won't be shown.
 # Field values are shown on the site, so write them in Dutch.
 title: Naam van het recept
+# category: one of Lunch, Voorgerecht, Hoofdgerecht, Dessert, Borrel
 category: Hoofdgerecht
 servings: 4
 time: 30 min
@@ -11,7 +12,7 @@ kcal:
 from: Oma Jo
 year: 1987
 equipment: grote pan
-tags: soep, winter
+tags: stoof, winter
 note: een handgeschreven krabbel in de kantlijn
 ---
 
