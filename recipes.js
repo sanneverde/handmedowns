@@ -88,6 +88,111 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "rijstbowl-met-bruine-bonen-tomatenstoof",
+  "title": "Rijstbowl met bruine bonen-tomatenstoof",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "",
+  "kcal": "",
+  "by": "Laura",
+  "photo": "",
+  "image": "images/rijstbowl.jpg",
+  "tags": [
+   "rijst",
+   "bonen",
+   "winterpeen",
+   "avocado",
+   "vegan"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "300 g basmatirijst",
+      "qty": 300.0,
+      "rest": " g basmatirijst"
+     },
+     {
+      "text": "2 middelgrote uien",
+      "qty": 2.0,
+      "rest": " middelgrote uien"
+     },
+     {
+      "text": "200 g winterpeen",
+      "qty": 200.0,
+      "rest": " g winterpeen"
+     },
+     {
+      "text": "1 el zonnebloemolie",
+      "qty": 1.0,
+      "rest": " el zonnebloemolie"
+     },
+     {
+      "text": "400 g Hollandse bruine bonen in blik",
+      "qty": 400.0,
+      "rest": " g Hollandse bruine bonen in blik"
+     },
+     {
+      "text": "1 el picadillokruiden",
+      "qty": 1.0,
+      "rest": " el picadillokruiden"
+     },
+     {
+      "text": "400 g polpa in blik",
+      "qty": 400.0,
+      "rest": " g polpa in blik"
+     },
+     {
+      "text": "½ vegan groentebouillonblokje",
+      "qty": 0.5,
+      "rest": " vegan groentebouillonblokje"
+     },
+     {
+      "text": "100 ml water",
+      "qty": 100.0,
+      "rest": " ml water"
+     },
+     {
+      "text": "2 avocado's",
+      "qty": 2.0,
+      "rest": " avocado's"
+     },
+     {
+      "text": "5 g verse koriander",
+      "qty": 5.0,
+      "rest": " g verse koriander"
+     },
+     {
+      "text": "30 g ongezouten pinda's",
+      "qty": 30.0,
+      "rest": " g ongezouten pinda's"
+     },
+     {
+      "text": "100 g plantaardig alternatief voor crème fraîche",
+      "qty": 100.0,
+      "rest": " g plantaardig alternatief voor crème fraîche"
+     },
+     {
+      "text": "100 g zoetzure rode uienringen",
+      "qty": 100.0,
+      "rest": " g zoetzure rode uienringen"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Kook de rijst volgens de aanwijzingen op de verpakking, giet af en laat staan.",
+   "Snipper intussen de uien. Schil de winterpeen en snijd in blokjes van ½ cm. Verhit de olie in een hapjespan en bak de ui en peen 10 min. op middelhoog vuur.",
+   "Spoel de bonen in een vergiet onder koud water en laat uitlekken. Voeg de bonen, picadillokruiden, polpa, het bouillonblokje en het water toe aan de pan. Breng aan de kook en laat met de deksel op de pan 20 min. zachtjes koken op laag vuur. Roer af en toe en breng op smaak met peper en eventueel zout.",
+   "Snijd de avocado's in dunne plakjes. Snijd de koriander fijn en hak de pinda's grof.",
+   "Verdeel de rijst over kommen en schep de bonenstoof en avocado erop. Maak af met het alternatief voor crème fraîche, de zoetzure uienringen, de pinda's en de koriander."
+  ],
+  "extra": []
+ },
+ {
   "slug": "gele-curry-met-puntpaprika-kip",
   "title": "Gele curry met puntpaprika & kip",
   "category": "Hoofdgerecht",
