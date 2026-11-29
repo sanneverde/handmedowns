@@ -433,7 +433,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   margin-bottom: clamp(20px, 3vw, 32px);
   border-radius: 6px;
   object-fit: cover;
-  object-position: 50% 58%;
+  object-position: 50% 40%;
 }
 .book-title {
   margin: 0;
