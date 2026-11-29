@@ -29,7 +29,7 @@
     Vera: 'images/vera.jpg',
     Laura: '',
     'Tony & Richard': 'images/tony-richard.jpg',
-    Annabelle: '',
+    Annabelle: 'images/annabelle.jpg',
     'Ronald & Cis': 'images/ronald-cis.jpg',
     Iris: '',
     Marit: '',
