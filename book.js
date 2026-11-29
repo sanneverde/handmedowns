@@ -161,7 +161,7 @@
       return `<li><a href="${hashFor(v)}">${avatar(v.name, '', 'medium')}<span class="cook-name">${esc(v.name)}<small>${n} ${n === 1 ? 'recept' : 'recepten'}</small></span></a></li>`;
     }).join('');
     return `
-      <h2 class="label">Aan tafel</h2>
+      <h2 class="label">Aanschuiven bij</h2>
       ${rows ? `<ul class="cooks">${rows}</ul>` : '<p class="empty">Nog niemand.</p>'}`;
   }
 
