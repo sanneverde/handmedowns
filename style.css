@@ -493,8 +493,8 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   object-position: 50% 40%;
 }
 
-/* "Random": a round sticker on the corner of the photo that opens a random main */
-.random-main {
+/* "Random": a round sticker on the corner of the photo, in the colour of a random category */
+.random-pick {
   position: absolute;
   right: -14px;
   bottom: -22px;
@@ -517,8 +517,8 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   cursor: pointer;
   transition: transform 0.2s;
 }
-.random-main:hover { transform: rotate(6deg) scale(1.06); }
-.random-main:active { transform: rotate(16deg) scale(0.96); }
+.random-pick:hover { transform: rotate(6deg) scale(1.06); }
+.random-pick:active { transform: rotate(16deg) scale(0.96); }
 .book-title {
   margin: 0;
   font-size: clamp(52px, 19cqi, 140px);
@@ -631,7 +631,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
   .page.cook-page { padding-bottom: var(--page-pad); }
   .title-photo { flex: none; height: clamp(220px, 60vw, 380px); }
-  .random-main { right: -6px; width: 84px; height: 84px; font-size: 13px; }
+  .random-pick { right: -6px; width: 84px; height: 84px; font-size: 13px; }
   .dish-photo.on-left { display: block; }
   .dish-photo.on-right { display: none; }
   .page.chapter-contents { padding-top: var(--page-pad); }

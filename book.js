@@ -84,7 +84,10 @@
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const isMain = (v) => v.kind === 'recipe' && v.category && v.category.id === 'main';
+  // The "Random" button picks a category (one with recipes) on every page load,
+  // takes its colour, and opens a random recipe from it.
+  const randomCategories = CATEGORIES.filter((c) => recipesIn(c).length);
+  const randomCategory = randomCategories[Math.floor(Math.random() * randomCategories.length)] || null;
   const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // Format an amount: whole numbers from 10 up, kitchen fractions below.
@@ -165,7 +168,7 @@
     return `
       <div class="title-photo">
         <img src="images/long-table.jpg" alt="Een lange gedekte tafel met bloemen, wijn en lichtjes">
-        ${views.some(isMain) ? `<button type="button" class="random-main" data-category="main" data-random-main aria-label="Kies een willekeurig hoofdgerecht">Random</button>` : ''}
+        ${randomCategory ? `<button type="button" class="random-pick" data-category="${randomCategory.id}" data-random aria-label="Kies een willekeurig recept uit ${esc(randomCategory.label)}">Random</button>` : ''}
       </div>
       <h1 class="book-title">hand me downs</h1>
       <p class="book-text">Tafelen met lievelingsgerechten van lievelingsmensen.</p>`;
@@ -465,10 +468,10 @@
     const nav = e.target.closest('[data-go]');
     if (nav) { step(nav.dataset.go === 'next' ? 1 : -1); return; }
 
-    // "Random": open a random main course
-    if (e.target.closest('[data-random-main]')) {
-      const mains = views.filter(isMain);
-      goTo(mains[Math.floor(Math.random() * mains.length)]);
+    // "Random": open a random recipe from the button's category
+    if (e.target.closest('[data-random]') && randomCategory) {
+      const options = views.filter((v) => v.kind === 'recipe' && v.category === randomCategory);
+      goTo(options[Math.floor(Math.random() * options.length)]);
       return;
     }
 
