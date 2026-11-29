@@ -156,6 +156,96 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "traybake-met-gehaktballetjes-en-orzo-in-tomatensaus",
+  "title": "Traybake met gehaktballetjes en orzo in tomatensaus",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "15 min + 45 min oven",
+  "kcal": "600",
+  "by": "San",
+  "photo": "",
+  "image": "images/traybake-orzo.jpg",
+  "tags": [
+   "orzo",
+   "pasta",
+   "gehakt",
+   "gehaktballetjes",
+   "oven",
+   "mozzarella"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "690 g passata di pomodoro fijn gekruid",
+      "qty": 690.0,
+      "rest": " g passata di pomodoro fijn gekruid"
+     },
+     {
+      "text": "500 ml water",
+      "qty": 500.0,
+      "rest": " ml water"
+     },
+     {
+      "text": "6 tl Funghi Trifolati-specerijenmelange (Euroma by Jonnie Boer)",
+      "qty": 6.0,
+      "rest": " tl Funghi Trifolati-specerijenmelange (Euroma by Jonnie Boer)"
+     },
+     {
+      "text": "1 bospaddenstoelenbouillonblokje",
+      "qty": 1.0,
+      "rest": " bospaddenstoelenbouillonblokje"
+     },
+     {
+      "text": "15 g verse basilicum",
+      "qty": 15.0,
+      "rest": " g verse basilicum"
+     },
+     {
+      "text": "300 g half-om-halfgehakt",
+      "qty": 300.0,
+      "rest": " g half-om-halfgehakt"
+     },
+     {
+      "text": "40 g Parmigiano Reggiano-poeder",
+      "qty": 40.0,
+      "rest": " g Parmigiano Reggiano-poeder"
+     },
+     {
+      "text": "250 g orzo",
+      "qty": 250.0,
+      "rest": " g orzo"
+     },
+     {
+      "text": "400 g Italiaanse roerbakmix cavolo nero",
+      "qty": 400.0,
+      "rest": " g Italiaanse roerbakmix cavolo nero"
+     },
+     {
+      "text": "125 g Italiaanse mozzarella",
+      "qty": 125.0,
+      "rest": " g Italiaanse mozzarella"
+     },
+     {
+      "text": "4 el kappertjes",
+      "qty": 4.0,
+      "rest": " el kappertjes"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Verwarm de oven voor op 180 °C. Breng de passata, het water, ⅔ van de funghi trifolati en het bouillonblokje in een kookpan aan de kook.",
+   "Snijd ¾ van de basilicum fijn en meng met het gehakt, de Parmezaanse kaas en de rest van de funghi trifolati. Draai er met natte handen 12 balletjes van.",
+   "Roer de orzo en de roerbakmix door de tomatensaus en verdeel over een bakplaat. Leg de balletjes ertussen en breng op smaak met peper en zout. Dek af met aluminiumfolie en zet ca. 45 min. in het midden van de oven: haal de bakplaat na 25 min. eruit, verwijder de folie, schep om en bak nog 15 min.",
+   "Schep nog een keer om. Scheur de mozzarella in stukjes, verdeel over de orzo en bak nog 5 min. tot de kaas gesmolten is. Bestrooi met de kappertjes en de rest van de basilicum."
+  ],
+  "extra": []
+ },
+ {
   "slug": "panlasagne-met-gehakt-en-mozzarella",
   "title": "Panlasagne met gehakt en mozzarella",
   "category": "Hoofdgerecht",
