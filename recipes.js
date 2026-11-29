@@ -82,6 +82,80 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "tiramisu-met-mandarijn-en-sambuca",
+  "title": "Tiramisu met mandarijn en sambuca",
+  "category": "Dessert",
+  "servings": 4,
+  "time": "25 min",
+  "kcal": "400",
+  "by": "Margot",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "tiramisu",
+   "mandarijn",
+   "bitterkoekjes",
+   "mascarpone",
+   "Italiaans"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "1 vanillestokje",
+      "qty": 1.0,
+      "rest": " vanillestokje"
+     },
+     {
+      "text": "125 g verse slagroom",
+      "qty": 125.0,
+      "rest": " g verse slagroom"
+     },
+     {
+      "text": "3 el witte basterdsuiker",
+      "qty": 3.0,
+      "rest": " el witte basterdsuiker"
+     },
+     {
+      "text": "100 g mascarpone",
+      "qty": 100.0,
+      "rest": " g mascarpone"
+     },
+     {
+      "text": "6 mandarijnen",
+      "qty": 6.0,
+      "rest": " mandarijnen"
+     },
+     {
+      "text": "8 bitterkoekjes",
+      "qty": 8.0,
+      "rest": " bitterkoekjes"
+     },
+     {
+      "text": "4 el sambuca",
+      "qty": 4.0,
+      "rest": " el sambuca"
+     },
+     {
+      "text": "4 tl cacaopoeder",
+      "qty": 4.0,
+      "rest": " tl cacaopoeder"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Halveer het vanillestokje in de lengte en schraap het merg eruit. Klop de slagroom stijf. Roer het vanillemerg en de suiker door de mascarpone en spatel de slagroom er voorzichtig door.",
+   "Snijd de boven- en onderkant van de mandarijnen af en snijd de schil met het witte vlies eraf. Snijd de partjes tussen de vliezen uit en vang het sap op.",
+   "Verbrokkel de bitterkoekjes. Verdeel de helft over de glazen en besprenkel met de helft van de sambuca en wat mandarijnensap. Schep de helft van het mascarponemengsel erop en leg er een paar stukjes mandarijn op.",
+   "Herhaal met de rest van de koekjes, sambuca, het sap en het mascarponemengsel. Bestrooi met cacao en garneer met de overige mandarijn."
+  ],
+  "extra": []
+ },
+ {
   "slug": "rijstbowl-met-bruine-bonen-tomatenstoof",
   "title": "Rijstbowl met bruine bonen-tomatenstoof",
   "category": "Hoofdgerecht",
