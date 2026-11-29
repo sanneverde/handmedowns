@@ -39,7 +39,7 @@ The build uses only Python's standard library and writes everything into `recipe
 | --- | --- |
 | `index.html` | the page |
 | `style.css` | styling; the category colours are at the top |
-| `book.js` | the book: rendering, page turning, categories, search, serving scaling |
+| `book.js` | the book: rendering, cover, page turning, categories, serving scaling |
 | `build.py` | turns `recipes/*.md` into `recipes.js` |
 | `recipes/` | the recipes, one Markdown file each |
 | `recipes.js` | generated; don't edit by hand |
