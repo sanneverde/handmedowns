@@ -30,7 +30,7 @@
     Laura: '',
     'Tony & Richard': 'images/tony-richard.jpg',
     Annabelle: '',
-    'Ronald & Cis': '',
+    'Ronald & Cis': 'images/ronald-cis.jpg',
     Iris: '',
     Marit: '',
   };
