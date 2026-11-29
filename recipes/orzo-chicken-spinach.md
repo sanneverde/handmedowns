@@ -2,7 +2,7 @@
 title: Orzo met kip en spinazie
 category: Hoofdgerecht
 servings: 3
-time:
+time: 30 min
 kcal:
 by: Tony & Richard
 photo:

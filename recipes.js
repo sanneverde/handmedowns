@@ -334,6 +334,91 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "millionaire-s-shortbread",
+  "title": "Millionaire's shortbread",
+  "category": "Dessert",
+  "servings": null,
+  "time": "",
+  "kcal": "",
+  "by": "San",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "shortbread",
+   "karamel",
+   "chocolade",
+   "bakken",
+   "koekjes"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "Voor de koekbodem",
+    "items": [
+     {
+      "text": "150 g zachte boter",
+      "qty": 150.0,
+      "rest": " g zachte boter"
+     },
+     {
+      "text": "110 g fijne kristalsuiker",
+      "qty": 110.0,
+      "rest": " g fijne kristalsuiker"
+     },
+     {
+      "text": "50 g maïzena",
+      "qty": 50.0,
+      "rest": " g maïzena"
+     },
+     {
+      "text": "165 g bloem",
+      "qty": 165.0,
+      "rest": " g bloem"
+     }
+    ]
+   },
+   {
+    "heading": "Voor de karamel",
+    "items": [
+     {
+      "text": "100 g lichtbruine basterdsuiker",
+      "qty": 100.0,
+      "rest": " g lichtbruine basterdsuiker"
+     },
+     {
+      "text": "100 g boter",
+      "qty": 100.0,
+      "rest": " g boter"
+     },
+     {
+      "text": "1 blik gecondenseerde melk (397 g)",
+      "qty": 1.0,
+      "rest": " blik gecondenseerde melk (397 g)"
+     }
+    ]
+   },
+   {
+    "heading": "Voor de bovenkant",
+    "items": [
+     {
+      "text": "200 g melkchocolade",
+      "qty": 200.0,
+      "rest": " g melkchocolade"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Verwarm de oven voor op 160 °C (hetelucht) en bekleed een vierkante bakvorm van ca. 20 × 20 cm met bakpapier.",
+   "Klop de boter met de suiker romig. Zeef de maïzena en bloem erboven en kneed kort tot een deeg. Druk het deeg gelijkmatig in de vorm en prik er een paar keer in met een vork.",
+   "Bak de bodem 15–20 min. tot hij lichtgoudbruin is. Laat afkoelen in de vorm.",
+   "Smelt voor de karamel de boter met de basterdsuiker in een pan op laag vuur. Roer de gecondenseerde melk erdoor en breng al roerend zachtjes aan de kook. Laat 5–8 min. zachtjes doorkoken en blijf roeren tot de karamel dikker en goudbruin is. Giet de karamel over de bodem en laat in de koelkast opstijven.",
+   "Smelt de chocolade au bain-marie of in de magnetron en schenk over de karamel. Laat opstijven en snijd in blokjes."
+  ],
+  "extra": []
+ },
+ {
   "slug": "naan-met-groenten",
   "title": "Naan met groenten",
   "category": "Hoofdgerecht",
@@ -416,7 +501,7 @@ window.RECIPES = [
   "title": "Orzo met kip en spinazie",
   "category": "Hoofdgerecht",
   "servings": 3,
-  "time": "",
+  "time": "30 min",
   "kcal": "",
   "by": "Tony & Richard",
   "photo": "",
