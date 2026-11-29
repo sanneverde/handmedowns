@@ -1008,6 +1008,96 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "rigatoni-met-knapperige-chorizo-en-champignon-tomatenroomsaus",
+  "title": "Rigatoni met knapperige chorizo en champignon-tomatenroomsaus",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "",
+  "kcal": "",
+  "by": "Annabelle",
+  "photo": "",
+  "image": "",
+  "tags": [
+   "pasta",
+   "rigatoni",
+   "chorizo",
+   "champignons",
+   "zongedroogde tomaat",
+   "roomsaus"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "400 g rigatoni",
+      "qty": 400.0,
+      "rest": " g rigatoni"
+     },
+     {
+      "text": "250 ml slagroom",
+      "qty": 250.0,
+      "rest": " ml slagroom"
+     },
+     {
+      "text": "2 uien",
+      "qty": 2.0,
+      "rest": " uien"
+     },
+     {
+      "text": "2 teentjes knoflook",
+      "qty": 2.0,
+      "rest": " teentjes knoflook"
+     },
+     {
+      "text": "1 chorizo (ca. 200–250 g)",
+      "qty": 1.0,
+      "rest": " chorizo (ca. 200–250 g)"
+     },
+     {
+      "text": "250 g champignons",
+      "qty": 250.0,
+      "rest": " g champignons"
+     },
+     {
+      "text": "1 pot zongedroogde tomaten (ca. 200 g, niet uitgelekt)",
+      "qty": 1.0,
+      "rest": " pot zongedroogde tomaten (ca. 200 g, niet uitgelekt)"
+     },
+     {
+      "text": "Parmezaanse kaas"
+     },
+     {
+      "text": "handjevol basilicum"
+     },
+     {
+      "text": "gedroogde oregano"
+     },
+     {
+      "text": "chilivlokken (optioneel)"
+     },
+     {
+      "text": "olijfolie"
+     },
+     {
+      "text": "zout en peper"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Breng een ruime pan water aan de kook en kook de pasta volgens de aanwijzingen op de verpakking.",
+   "Snijd intussen de ui en knoflook fijn. Haal het velletje van de chorizo en snijd hem in plakjes of blokjes. Snijd de champignons in plakjes.",
+   "Verhit wat olijfolie in een pan en bak de ui en knoflook even aan. Voeg de chorizo toe en bak mee tot hij knapperig is. Houd je van pittig, doe er dan een snufje chilivlokken bij.",
+   "Bak de champignons een paar minuten mee. Snijd de zongedroogde tomaten in stukjes en voeg ze met hun olie en een flinke snuf oregano toe.",
+   "Schenk de slagroom erbij en laat de saus een paar minuten zachtjes inkoken. Breng op smaak met zout en peper.",
+   "Schep de pasta door de saus en serveer met geraspte Parmezaanse kaas en basilicum."
+  ],
+  "extra": []
+ },
+ {
   "slug": "tonijndip-met-aiolisausje-chipotle-en-naturel-chips",
   "title": "Tonijndip met aiolisausje, chipotle en naturel chips",
   "category": "Borrel",
