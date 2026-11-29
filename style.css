@@ -6,26 +6,24 @@
    Every text/background pair below is checked for at least 4.5:1 contrast. */
 
 :root {
-  /* home: neutral desk and cream pages, Cassis text */
-  --base: #351E28;           /* bold colour: desk, chips, step numbers, ticks */
-  --on-base: #FFF4F0;        /* text on --base */
-  --paper: #FFFDF8;          /* page background */
-  --ink: #351E28;            /* main text on --paper */
-  --ink-2: #4A3640;          /* body copy */
-  --muted: #6E5A63;          /* small labels and meta */
-  --rule: #E6E0D6;
-  --rule-strong: #CFC6B8;
+  /* home and cook pages: warm brown desk, white pages, dark brown text */
+  --base: #6B4330;           /* bold colour: desk, chips, avatars, ticks */
+  --on-base: #FFF8F0;        /* text on --base */
+  --paper: #FFFDF9;          /* page background */
+  --ink: #3B2418;            /* main text on --paper */
+  --ink-2: #4E3326;          /* body copy */
+  --muted: #7A5A48;          /* small labels and meta */
+  --rule: #EFE6DC;
+  --rule-strong: #DCCAB7;
 
-  --desk: #EFECE4;
-  --ring: #351E28;
-  --chip-edge: rgba(53, 30, 40, 0.18);
+  --desk: #6B4330;
+  --ring: #FFF8F0;
+  --chip-edge: rgba(255, 248, 240, 0.35);
 
   --sans: 'Bricolage Grotesque', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
   --display: 'Bagel Fat One', 'Bricolage Grotesque', ui-rounded, system-ui, sans-serif;
-  --cover: #176B37;          /* deep green, after the type poster */
-  --cover-text: #E9F056;     /* Wasabi: 5.3:1 on --cover */
   --page-pad: clamp(22px, 4vw, 56px);
   --chapters-height: 76px;
   color-scheme: light;
@@ -85,6 +83,7 @@ body.is-ready, body.is-ready .chapters { transition: background-color 0.3s; }
 a { color: var(--ink); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+.page :focus-visible { outline-color: var(--ink); }
 
 /* ---------- Chapter carousel ---------- */
 
@@ -281,10 +280,13 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   display: flex;
   align-items: center;
   gap: 8px;
+  width: fit-content;
   margin: 16px 0 0;
   font-size: 15px;
   color: var(--muted);
+  text-decoration: none;
 }
+a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .avatar {
   flex: none;
   width: 28px;
@@ -298,6 +300,9 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   font-size: 13px;
   font-weight: 700;
 }
+.avatar.medium, .avatar.large { background: var(--base); color: var(--on-base); }
+.avatar.medium { width: 56px; height: 56px; font-size: 22px; }
+.avatar.large { width: min(60cqi, 280px); height: min(60cqi, 280px); font-size: 96px; }
 
 .intro { margin-top: 20px; color: var(--ink-2); }
 .intro p, .prose p { margin: 0 0 0.8em; }
@@ -419,51 +424,44 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
   text-align: right;
 }
 
-/* ---------- Home: the cover ---------- */
+/* ---------- Home: title page and the cooks ---------- */
 
-.book.is-cover { grid-template-columns: 1fr; }
-.book.is-cover .page.right { display: none; }
-
-.page.cover {
-  container-type: inline-size;
-  border-radius: 10px;
-  background: var(--cover);
-  background-image: none;
-  color: var(--cover-text);
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: clamp(20px, 3vw, 36px);
-}
-.bubbles { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
-.bubble {
-  position: absolute;
-  width: max(26px, var(--size));
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.bubble.photo {
-  object-fit: cover;
-  box-shadow: 0 0 0 3px var(--cover-text);
-}
-.cover-title, .cover-text { position: relative; }
-.cover-title {
+.page.title-page { container-type: inline-size; justify-content: flex-end; }
+.book-title {
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(56px, 13.5cqi, 200px);
-  line-height: 0.92;
+  font-size: clamp(52px, 21cqi, 150px);
+  line-height: 0.9;
   letter-spacing: -0.01em;
-  text-wrap: balance;
+  color: var(--base);
 }
-.cover-text {
-  margin: 0;
-  max-width: 34ch;
-  font-size: clamp(17px, 1.8vw, 21px);
-  font-weight: 600;
+.book-text {
+  margin: 22px 0 0;
+  max-width: 30ch;
+  font-size: clamp(18px, 1.7vw, 21px);
   line-height: 1.45;
+  color: var(--ink-2);
 }
+
+.cooks { list-style: none; margin: 4px 0 0; padding: 0; }
+.cooks li + li { border-top: 1px dashed var(--rule-strong); }
+.cooks a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 14px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.cook-name { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.cook-name small { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.cooks a:hover .cook-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---------- A cook's page ---------- */
+
+.page.cook-page { container-type: inline-size; justify-content: flex-end; gap: 24px; }
 
 /* ---------- Table of contents (chapter pages) ---------- */
 
@@ -540,8 +538,7 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
     border-top: 1px solid var(--rule-strong);
   }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
-  .page.cover { min-height: 68vh; border-radius: 10px; }
-  .bubble { width: max(26px, calc(var(--size) * 1.4)); }
+  .page.cook-page { padding-bottom: var(--page-pad); }
   .page.chapter-contents { padding-top: var(--page-pad); }
   .page.chapter-contents::before { display: none; }
 

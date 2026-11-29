@@ -1,9 +1,11 @@
 /* Hand me downs · the book
    The book is a linear sequence of spreads ("views"):
-     home (a cover the size of the open book)
+     home (title page + list of the cooks)
      → for each category: its chapter opening (title page + list of its recipes),
        followed by its recipes (left: ingredients, right: steps)
-     → recipes without a known category, if any. */
+     → recipes without a known category, if any.
+   Each cook also has a spread with all their recipes (#/van/<name>). Those sit
+   outside the sequence: back goes home, forward goes to their first recipe. */
 (function () {
   'use strict';
 
@@ -45,6 +47,16 @@
   views.forEach((v, i) => { v.pos = i; });
   const chapterOf = (c) => views.find((v) => v.kind === 'chapter' && v.category === c);
 
+  // The cooks: everyone named in a recipe's `by:`, alphabetically.
+  const slugify = (text) => String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const cookName = (r) => String(r.by || '').trim();
+  const cookViews = [...new Set(allRecipes.map(cookName).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'nl'))
+    .map((name) => ({ kind: 'cook', name, slug: slugify(name), category: null, pos: 0.5 }));
+  const cookOf = (name) => cookViews.find((v) => v.name === name);
+  const recipeViewsBy = (name) => views.filter((v) => v.kind === 'recipe' && cookName(v.recipe) === name);
+
   const $left = document.getElementById('left');
   const $right = document.getElementById('right');
   const $book = document.getElementById('book');
@@ -82,12 +94,13 @@
   function hashFor(v) {
     if (v.kind === 'home') return '#/';
     if (v.kind === 'chapter') return `#/${v.category.slug}`;
+    if (v.kind === 'cook') return `#/van/${v.slug}`;
     return `#/${v.recipe.slug}`;
   }
 
   function viewFromHash() {
     const h = '#/' + decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    return views.find((v) => hashFor(v) === h) || views[0];
+    return [...views, ...cookViews].find((v) => hashFor(v) === h) || views[0];
   }
 
   /* ---------- category carousel ---------- */
@@ -126,43 +139,54 @@
     e.preventDefault();
   }, { passive: false });
 
-  /* ---------- home: the cover ---------- */
+  /* ---------- home: title page and the cooks ---------- */
 
-  // Spots for the bubbles on the cover: centre as % of the cover, size as % of its width.
-  // They stay in the bands above and below the title. The first spots go to the people
-  // in PHOTOS (in order); the rest become coloured circles.
-  const BUBBLE_SPOTS = [
-    { x: 11, y: 17, size: 15 }, { x: 83, y: 82, size: 16 }, { x: 88, y: 19, size: 11 },
-    { x: 42, y: 88, size: 9 }, { x: 30, y: 9, size: 7 }, { x: 69, y: 10, size: 9 },
-    { x: 52, y: 13, size: 4 }, { x: 9, y: 82, size: 10 }, { x: 25, y: 90, size: 5 },
-    { x: 63, y: 91, size: 6 }, { x: 95, y: 52, size: 5 }, { x: 5, y: 49, size: 4 },
-  ];
-  const BUBBLE_COLOURS = ['#E9F056', '#D7EFFF', '#FF5C34', '#F48FB8', '#351E28'];
-
-  function coverBubbles() {
-    const people = Object.entries(PHOTOS);
-    let colour = 0;
-    return BUBBLE_SPOTS.map((spot, i) => {
-      const style = `left:${spot.x}%;top:${spot.y}%;--size:${spot.size}cqi`;
-      if (i < people.length) {
-        const [name, photo] = people[i];
-        return `<img class="bubble photo" style="${style}" src="${esc(photo)}" alt="${esc(name)}">`;
-      }
-      const fill = BUBBLE_COLOURS[colour++ % BUBBLE_COLOURS.length];
-      return `<span class="bubble" style="${style};background:${fill}" aria-hidden="true"></span>`;
-    }).join('');
+  // A cook's photo (a recipe's own `photo:` wins), or a circle with their initial.
+  function avatar(name, photo, extraClass = '') {
+    const src = photo || PHOTOS[name];
+    return src
+      ? `<img class="avatar ${extraClass}" src="${esc(src)}" alt="">`
+      : `<span class="avatar ${extraClass}" aria-hidden="true">${esc(name.charAt(0).toUpperCase())}</span>`;
   }
 
-  function coverPage() {
+  function titlePage() {
     return `
-      <div class="bubbles">${coverBubbles()}</div>
-      <h1 class="cover-title">hand me downs</h1>
-      <p class="cover-text">Een verzameling van wat vrienden en familie het liefst maken. Recepten om door te geven.</p>`;
+      <h1 class="book-title">hand me downs</h1>
+      <p class="book-text">Wat vrienden en familie koken als je bij ze aanschuift. Hier opgeschreven, zodat je het thuis ook kunt maken.</p>`;
   }
 
-  // `number` (optional) shows the recipe's place within its chapter.
-  function recipeLink(r, number) {
-    const sub = [r.time, r.by && `van ${r.by}`].filter(Boolean).map(esc).join(' · ');
+  function cooksPage() {
+    const rows = cookViews.map((v) => {
+      const n = recipeViewsBy(v.name).length;
+      return `<li><a href="${hashFor(v)}">${avatar(v.name, '', 'medium')}<span class="cook-name">${esc(v.name)}<small>${n} ${n === 1 ? 'recept' : 'recepten'}</small></span></a></li>`;
+    }).join('');
+    return `
+      <h2 class="label">Aan tafel</h2>
+      ${rows ? `<ul class="cooks">${rows}</ul>` : '<p class="empty">Nog niemand.</p>'}`;
+  }
+
+  /* ---------- a cook's own spread ---------- */
+
+  function cookPage(v) {
+    return `
+      ${avatar(v.name, '', 'large')}
+      <h1 class="chapter-title">${esc(v.name)}</h1>`;
+  }
+
+  function cookContents(v) {
+    const list = recipeViewsBy(v.name).map((rv) => rv.recipe);
+    return `
+      <h2 class="label">Recepten</h2>
+      <ol class="toc">${list.map((r, i) => recipeLink(r, i + 1, 'cook')).join('')}</ol>`;
+  }
+
+  // `number` (optional) shows the recipe's place in the list. On a cook's page
+  // (`context` 'cook') the line under the title shows the category instead of the cook.
+  function recipeLink(r, number, context) {
+    const c = categoryOf(r.category);
+    const sub = (context === 'cook'
+      ? [c ? c.label : r.category, r.time]
+      : [r.time, r.by && `van ${r.by}`]).filter(Boolean).map(esc).join(' · ');
     const text = `${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}`;
     return number
       ? `<li><a href="#/${esc(r.slug)}" class="numbered"><span class="num">${number}</span><span>${text}</span></a></li>`
@@ -213,12 +237,11 @@
   function recipeLeft(r, c) {
     const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
-    // A round photo of whoever the recipe is from; their initial until a photo is added.
-    const photo = r.photo || PHOTOS[r.by.trim()];
-    const avatar = photo
-      ? `<img class="avatar" src="${esc(photo)}" alt="">`
-      : `<span class="avatar" aria-hidden="true">${esc(r.by.trim().charAt(0).toUpperCase())}</span>`;
-    const byline = r.by ? `<p class="byline">${avatar}<span>van ${esc(r.by)}</span></p>` : '';
+    // Who the recipe is from, with a small photo; links to all their recipes.
+    const cook = cookOf(cookName(r));
+    const byline = cook
+      ? `<a class="byline" href="${hashFor(cook)}">${avatar(cook.name, r.photo)}<span>van ${esc(cook.name)}</span></a>`
+      : '';
     const tag = c
       ? `<a class="tag" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a>`
       : `<p class="tag">${esc(r.category)}</p>`;
@@ -247,7 +270,10 @@
 
   function buildSpread(v) {
     if (v.kind === 'home') {
-      return { left: coverPage(), right: '', leftClass: 'cover', rightClass: '' };
+      return { left: titlePage(), right: cooksPage(), leftClass: 'title-page', rightClass: 'cooks-page' };
+    }
+    if (v.kind === 'cook') {
+      return { left: cookPage(v), right: cookContents(v), leftClass: 'cook-page', rightClass: 'chapter-contents' };
     }
     if (v.kind === 'chapter') {
       return {
@@ -257,6 +283,12 @@
       };
     }
     return { left: recipeLeft(v.recipe, v.category), right: recipeRight(v.recipe), leftClass: '', rightClass: '' };
+  }
+
+  // The spread before (-1) or after (+1) a view; a cook's page sits between home and their recipes.
+  function neighbour(v, dir) {
+    if (v.kind === 'cook') return dir < 0 ? views[0] : (recipeViewsBy(v.name)[0] || null);
+    return views[v.pos + dir] || null;
   }
 
   function setCategory(el, category) {
@@ -271,17 +303,16 @@
   }
 
   function updateChrome() {
-    document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = current.pos === 0; });
-    document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = current.pos === views.length - 1; });
+    document.querySelectorAll('[data-go="prev"]').forEach((b) => { b.disabled = !neighbour(current, -1); });
+    document.querySelectorAll('[data-go="next"]').forEach((b) => { b.disabled = !neighbour(current, 1); });
     setCategory(document.body, current.category);
     document.title = current.kind === 'recipe' ? `${current.recipe.title} · Hand me downs`
       : current.kind === 'chapter' ? `${current.category.label} · Hand me downs`
-        : 'Hand me downs · recepten om door te geven';
+        : current.kind === 'cook' ? `${current.name} · Hand me downs` : 'Hand me downs';
     updateChapters();
   }
 
   function render(v) {
-    $book.classList.toggle('is-cover', v.kind === 'home');
     const s = buildSpread(v);
     setPage($left, s.left, s.leftClass, v.category);
     setPage($right, s.right, s.rightClass, v.category);
@@ -308,8 +339,8 @@
 
     if (reducedMotion.matches) { render(v); return; }
 
-    // On narrow screens, and when the cover opens or closes, slide instead of turning a leaf.
-    if (!spreadMode.matches || v.kind === 'home' || current.kind === 'home') {
+    // On narrow screens, slide instead of turning a leaf.
+    if (!spreadMode.matches) {
       render(v);
       $book.animate(
         [{ opacity: 0, transform: `translateX(${forward ? 28 : -28}px)` }, { opacity: 1, transform: 'none' }],
@@ -342,7 +373,10 @@
     const animation = leaf.animate(
       [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${forward ? -180 : 180}deg)` }],
       { duration, easing: 'cubic-bezier(.45,.05,.25,1)' });
+    let finished = false;
     const done = () => {
+      if (finished) return;
+      finished = true;
       if (forward) setPage($left, to.left, to.leftClass, v.category);
       else setPage($right, to.right, to.rightClass, v.category);
       leaf.remove();
@@ -351,6 +385,8 @@
     };
     animation.onfinish = done;
     animation.oncancel = done;
+    // Browsers pause animations in hidden tabs; finish the turn anyway so the book never gets stuck.
+    setTimeout(done, duration + 400);
   }
 
   function goTo(v) {
@@ -360,7 +396,7 @@
     else turnTo(v);
   }
 
-  const step = (dir) => goTo(views[current.pos + dir]);
+  const step = (dir) => goTo(neighbour(current, dir));
 
   window.addEventListener('hashchange', () => turnTo(viewFromHash()));
 
