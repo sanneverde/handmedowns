@@ -427,6 +427,15 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- Home: title page and the cooks ---------- */
 
 .page.title-page { container-type: inline-size; justify-content: flex-end; }
+.title-photo {
+  flex: 1 1 0;
+  min-height: 220px;
+  width: 100%;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
 .book-title {
   margin: 0;
   font-family: var(--display);
@@ -539,6 +548,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
   .page.cook-page { padding-bottom: var(--page-pad); }
+  .title-photo { flex: none; height: clamp(220px, 60vw, 380px); }
   .page.chapter-contents { padding-top: var(--page-pad); }
   .page.chapter-contents::before { display: none; }
 
