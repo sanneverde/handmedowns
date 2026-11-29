@@ -493,7 +493,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   object-position: 50% 40%;
 }
 
-/* "Verrassing": a round sticker on the corner of the photo that opens a random main */
+/* "Random": a round sticker on the corner of the photo that opens a random main */
 .random-main {
   position: absolute;
   right: -14px;
@@ -504,21 +504,19 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   border-radius: 50%;
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 2px;
   background: var(--base);
   color: var(--on-base);
-  font-family: var(--hand);
-  font-size: 21px;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   line-height: 1;
   box-shadow: 0 6px 16px rgba(53, 30, 40, 0.28);
   transform: rotate(-10deg);
   cursor: pointer;
   transition: transform 0.2s;
 }
-.random-main svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.random-main svg circle { fill: currentColor; stroke: none; }
 .random-main:hover { transform: rotate(6deg) scale(1.06); }
 .random-main:active { transform: rotate(16deg) scale(0.96); }
 .book-title {
@@ -633,7 +631,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   .page.chapter-page { min-height: 46vh; padding-bottom: var(--page-pad); }
   .page.cook-page { padding-bottom: var(--page-pad); }
   .title-photo { flex: none; height: clamp(220px, 60vw, 380px); }
-  .random-main { right: -6px; width: 84px; height: 84px; font-size: 19px; }
+  .random-main { right: -6px; width: 84px; height: 84px; font-size: 13px; }
   .dish-photo.on-left { display: block; }
   .dish-photo.on-right { display: none; }
   .page.chapter-contents { padding-top: var(--page-pad); }
