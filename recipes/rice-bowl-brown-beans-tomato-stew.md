@@ -6,7 +6,7 @@ time: 35 min
 kcal: 720
 by: Laura
 photo:
-image: images/rijstbowl.jpg
+image: images/rice-bowl.jpg
 tags: rijst, bonen, winterpeen, avocado, vegan
 note:
 ---

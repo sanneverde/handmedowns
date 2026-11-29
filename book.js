@@ -161,7 +161,7 @@
 
   function titlePage() {
     return `
-      <img class="title-photo" src="images/tafel.jpg" alt="Vriendinnen lachend aan een gedekte tafel met kaarsen">
+      <img class="title-photo" src="images/long-table.jpg" alt="Een lange gedekte tafel met bloemen, wijn en lichtjes">
       <h1 class="book-title">hand me downs</h1>
       <p class="book-text">Tafelen met lievelingsgerechten van lievelingsmensen.</p>`;
   }

@@ -6,7 +6,7 @@ time: 30 min
 kcal: 720
 by: San
 photo:
-image: images/panlasagne.jpg
+image: images/pan-lasagne.jpg
 tags: pasta, lasagne, gehakt, mozzarella, Italiaans
 note:
 ---

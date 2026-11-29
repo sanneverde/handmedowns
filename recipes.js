@@ -254,7 +254,7 @@ window.RECIPES = [
   "kcal": "720",
   "by": "San",
   "photo": "",
-  "image": "images/panlasagne.jpg",
+  "image": "images/pan-lasagne.jpg",
   "tags": [
    "pasta",
    "lasagne",
@@ -353,7 +353,7 @@ window.RECIPES = [
   "kcal": "720",
   "by": "Laura",
   "photo": "",
-  "image": "images/rijstbowl.jpg",
+  "image": "images/rice-bowl.jpg",
   "tags": [
    "rijst",
    "bonen",
