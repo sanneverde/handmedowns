@@ -156,6 +156,105 @@ window.RECIPES = [
   "extra": []
  },
  {
+  "slug": "panlasagne-met-gehakt-en-mozzarella",
+  "title": "Panlasagne met gehakt en mozzarella",
+  "category": "Hoofdgerecht",
+  "servings": 4,
+  "time": "30 min",
+  "kcal": "720",
+  "by": "San",
+  "photo": "",
+  "image": "images/panlasagne.jpg",
+  "tags": [
+   "pasta",
+   "lasagne",
+   "gehakt",
+   "mozzarella",
+   "Italiaans"
+  ],
+  "note": "",
+  "intro": "",
+  "ingredients": [
+   {
+    "heading": "",
+    "items": [
+     {
+      "text": "2 middelgrote uien",
+      "qty": 2.0,
+      "rest": " middelgrote uien"
+     },
+     {
+      "text": "1 teen knoflook",
+      "qty": 1.0,
+      "rest": " teen knoflook"
+     },
+     {
+      "text": "200 g winterpeen",
+      "qty": 200.0,
+      "rest": " g winterpeen"
+     },
+     {
+      "text": "4 el milde olijfolie",
+      "qty": 4.0,
+      "rest": " el milde olijfolie"
+     },
+     {
+      "text": "300 g half-om-halfgehakt",
+      "qty": 300.0,
+      "rest": " g half-om-halfgehakt"
+     },
+     {
+      "text": "300 g trostomaten",
+      "qty": 300.0,
+      "rest": " g trostomaten"
+     },
+     {
+      "text": "500 g passata",
+      "qty": 500.0,
+      "rest": " g passata"
+     },
+     {
+      "text": "1½ el gedroogde Italiaanse kruiden",
+      "qty": 1.5,
+      "rest": " el gedroogde Italiaanse kruiden"
+     },
+     {
+      "text": "200 ml volle melk",
+      "qty": 200.0,
+      "rest": " ml volle melk"
+     },
+     {
+      "text": "250 ml water",
+      "qty": 250.0,
+      "rest": " ml water"
+     },
+     {
+      "text": "12 lasagnebladen",
+      "qty": 12.0,
+      "rest": " lasagnebladen"
+     },
+     {
+      "text": "200 g mozzarella",
+      "qty": 200.0,
+      "rest": " g mozzarella"
+     },
+     {
+      "text": "15 g verse basilicum",
+      "qty": 15.0,
+      "rest": " g verse basilicum"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   "Snipper de uien en hak de knoflook fijn. Schil de winterpeen en rasp hem grof. Verhit de helft van de olie in een grote hapjespan en bak de ui en knoflook 2 min. op middelhoog vuur. Voeg het gehakt en de geraspte peen toe en bak 3 min. op hoog vuur.",
+   "Snijd de tomaten in blokjes en voeg ze met de passata, Italiaanse kruiden, melk en het water toe. Breng al roerend aan de kook en laat de saus 6 min. op middelhoog vuur iets inkoken. Breng op smaak met peper en eventueel zout.",
+   "Breek elk lasagneblad in 6 stukken en roer ze in delen door de saus, zodat alles onder staat. Laat 12–15 min. koken tot de lasagne gaar is en roer regelmatig.",
+   "Rasp de mozzarella en snijd de basilicum grof. Roer de helft van de basilicum door de lasagne. Bestrooi met de mozzarella en de rest van de basilicum, besprenkel met de rest van de olie en breng op smaak met peper en eventueel zout."
+  ],
+  "extra": []
+ },
+ {
   "slug": "rijstbowl-met-bruine-bonen-tomatenstoof",
   "title": "Rijstbowl met bruine bonen-tomatenstoof",
   "category": "Hoofdgerecht",
