@@ -1,5 +1,5 @@
 ---
-title: Pasta al forno con pomodori e mozzarella
+title: Murat pasta
 category: Hoofdgerecht
 servings: 4
 time:
@@ -11,7 +11,7 @@ tags: pasta, orecchiette, tomaat, mozzarella, oven, vegetarisch, Italiaans
 note:
 ---
 
-Pasta met tomaten en mozzarella uit de oven.
+Pasta al forno con pomodori e mozzarella: pasta met tomaten en mozzarella uit de oven.
 
 ## Ingredients
 
