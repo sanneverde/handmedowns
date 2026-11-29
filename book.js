@@ -318,6 +318,7 @@
   function setPage(el, html, extraClass, category) {
     el.innerHTML = html;
     el.className = `page ${el === $left ? 'left' : 'right'} ${extraClass}`.trim();
+    el.scrollTop = 0;   // a new page starts at the top
     setCategory(el, category);
   }
 

@@ -157,7 +157,12 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: clamp(540px, calc(100dvh - var(--chapters-height) - 64px), 920px);
+  /* a fixed book size on desktop: pages scroll inside when their content is longer */
+  height: clamp(540px, calc(100dvh - var(--chapters-height) - 64px), 920px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
   padding: var(--page-pad);
   background-color: var(--paper);
 }
@@ -545,7 +550,7 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
     perspective: none;
   }
 
-  .page { min-height: 0; }
+  .page { height: auto; min-height: 0; overflow: visible; }
   .page.left {
     border-radius: 10px 10px 0 0;
     background-image: none;

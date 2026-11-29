@@ -2,7 +2,7 @@
 
 **Hand me downs** is a recipe archive that looks like an open recipe book. The site's text is in Dutch.
 
-- On desktop and in landscape on a tablet you see a two-page spread. The left page has the title, intro and ingredients; the right page has the method, tips and a handwritten note. Pages turn with an animation.
+- On desktop and in landscape on a tablet you see a two-page spread. The left page has the title, intro and ingredients; the right page has the method, tips and a handwritten note. Pages turn with an animation. The book keeps the same size on every spread; a page with more content scrolls inside the book.
 - On phones and in portrait on a tablet you see one page at a time; swipe to turn pages.
 - A centred, horizontally scrollable row of categories (Lunch, Voorgerechten, Hoofdgerechten, Desserts, Borrel) sits above the book on desktop and at the bottom of the screen on mobile. Clicking a category opens its chapter: a title page in the category colour with a short list of its recipes on the right. Turning the page from there goes through that category's recipes and on to the next chapter. Clicking the open category again goes back to the home spread.
 - Each category has its own colour: deep olive for Lunch, Cool Blue, Orange Topaze and Cassis from the Pinterest Palette 2026, and pink with burgundy for Borrel. In a category, that colour is the base: the background takes the bold colour, the pages a pastel of the same hue, and the text a dark shade of it (every pair is at least 4.5:1 contrast).
