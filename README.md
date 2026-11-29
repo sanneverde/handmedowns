@@ -7,7 +7,7 @@
 - A centred, horizontally scrollable row of categories (Lunch, Voorgerechten, Hoofdgerechten, Desserts, Borrel) sits above the book on desktop and at the bottom of the screen on mobile. Clicking a category opens its chapter: a title page in the category colour with a short list of its recipes on the right. Turning the page from there goes through that category's recipes and on to the next chapter. Clicking the open category again goes back to the home spread.
 - Each category has its own colour: Wasabi, Cool Blue, Orange Topaze and Cassis from the Pinterest Palette 2026, plus pink with burgundy for Borrel. In a category, that colour is the base: the background takes the bold colour, the pages a pastel of the same hue, and the text a dark shade of it (every pair is at least 4.5:1 contrast).
 - With no category selected you see the cover: a single green panel the size of the open book with "hand me downs" in Bagel Fat One and two short sentences.
-- Each recipe shows who it's from ("by San") with a round photo, or their initial in a circle until a photo is added.
+- Each recipe shows who it's from ("van San") with a small round photo, or their initial in a circle until a photo is added.
 - You can tap ingredients and steps to tick them off while cooking. The − / + buttons change the number of servings and scale the amounts.
 - Every recipe has its own link (`index.html#/<slug>`) and can be printed.
 
@@ -29,7 +29,7 @@ The build uses only Python's standard library and writes everything into `recipe
 
 - Ingredient lines that start with an amount (`300 g …`, `½ bosje …`, `2-3 tenen …`) are scaled when the number of servings changes. Lines without an amount ("zout en peper") stay as they are.
 - `### Heading` inside `## Ingredients` starts an ingredient group (for example "Voor de saus").
-- `by` is shown as "by …" under the title. For the photo, put a square image in `images/` (for example `images/san.jpg`) and set `photo: images/san.jpg`; without one, a circle with their initial is shown.
+- `by` is shown as "van …" under the title, with a small round photo. Photos of regular contributors are listed once in `PHOTOS` at the top of `book.js` (San is already there), so their recipes only need `by: San`. For someone else, put a square image in `images/` and either add them to `PHOTOS` or set `photo: images/name.jpg` in the recipe. Without a photo, a circle with their initial is shown.
 - `tags` are not shown on the page.
 - `category` must be one of Lunch, Voorgerecht, Hoofdgerecht, Dessert or Borrel (see `CATEGORIES` in `book.js`; the colours are at the top of `style.css`). Recipes are sorted in that order and then alphabetically. The URL slug is made from the title.
 

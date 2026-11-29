@@ -9,7 +9,8 @@ category: Hoofdgerecht
 servings: 4
 time: 30 min
 kcal:
-# by: who the recipe is from. photo: path to a square photo, e.g. images/oma-jo.jpg
+# by: who the recipe is from, shown as "van …". photo: square photo, e.g. images/oma-jo.jpg
+# (not needed for people listed in PHOTOS in book.js, like San)
 by: Oma Jo
 photo:
 tags: stoof, winter

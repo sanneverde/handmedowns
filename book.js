@@ -18,6 +18,12 @@
     { id: 'drinks', name: 'Borrel', label: 'Borrel', slug: 'borrel' },
   ];
 
+  // Photos of the people recipes are from, by the name used in `by:`.
+  // A recipe's own `photo:` field overrides this.
+  const PHOTOS = {
+    San: 'images/san.jpg',
+  };
+
   const categoryOf = (name) => {
     const n = String(name || '').trim().toLowerCase();
     return CATEGORIES.find((c) => c.name.toLowerCase() === n || c.label.toLowerCase() === n) || null;
@@ -129,7 +135,7 @@
 
   // `number` (optional) shows the recipe's place within its chapter.
   function recipeLink(r, number) {
-    const sub = [r.time, r.by && `by ${r.by}`].filter(Boolean).map(esc).join(' · ');
+    const sub = [r.time, r.by && `van ${r.by}`].filter(Boolean).map(esc).join(' · ');
     const text = `${esc(r.title)}${sub ? `<small>${sub}</small>` : ''}`;
     return number
       ? `<li><a href="#/${esc(r.slug)}" class="numbered"><span class="num">${number}</span><span>${text}</span></a></li>`
@@ -181,10 +187,11 @@
     const meta = [r.time, r.servings && `${r.servings} personen`, r.kcal && `${r.kcal} kcal p.p.`]
       .filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join('');
     // A round photo of whoever the recipe is from; their initial until a photo is added.
-    const avatar = r.photo
-      ? `<img class="avatar" src="${esc(r.photo)}" alt="">`
+    const photo = r.photo || PHOTOS[r.by.trim()];
+    const avatar = photo
+      ? `<img class="avatar" src="${esc(photo)}" alt="">`
       : `<span class="avatar" aria-hidden="true">${esc(r.by.trim().charAt(0).toUpperCase())}</span>`;
-    const byline = r.by ? `<p class="byline">${avatar}<span>by ${esc(r.by)}</span></p>` : '';
+    const byline = r.by ? `<p class="byline">${avatar}<span>van ${esc(r.by)}</span></p>` : '';
     const tag = c
       ? `<a class="tag" href="${hashFor(chapterOf(c))}">${esc(c.label)}</a>`
       : `<p class="tag">${esc(r.category)}</p>`;

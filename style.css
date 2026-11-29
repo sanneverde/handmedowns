@@ -280,24 +280,23 @@ a.tag:hover { box-shadow: inset 0 0 0 1.5px var(--on-base); }
 .byline {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 22px 0 0;
-  font-size: 18px;
-  font-weight: 600;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: var(--muted);
 }
 .avatar {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   object-fit: cover;
   display: grid;
   place-items: center;
-  background: var(--base);
-  color: var(--on-base);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-base) 25%, transparent);
-  font-size: 20px;
-  font-weight: 800;
+  background: var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .intro { margin-top: 20px; color: var(--ink-2); }
