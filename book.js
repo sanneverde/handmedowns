@@ -34,6 +34,7 @@
     Iris: 'images/iris.jpg',
     Marit: 'images/marit.jpg',
     Jorien: 'images/jorien.jpg',
+    Tim: 'images/tim.jpg',
   };
 
   const categoryOf = (name) => {
