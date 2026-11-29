@@ -444,8 +444,28 @@
       const key = item.dataset.check;
       if (set.has(key)) set.delete(key); else set.add(key);
       item.setAttribute('aria-pressed', String(set.has(key)));
+      // Easter egg: ticking off the last step
+      if (key.startsWith('s') && set.has(key) && r.steps.every((_, i) => set.has('s' + i))) cheer(current.category);
     }
   });
+
+  // A small "Eet smakelijk!" sticker with a burst of dots, gone after a few seconds.
+  const CHEER_DOTS = ['#3F4900', '#D7EFFF', '#FF5C34', '#351E28', '#F48FB8', '#6B4330'];
+  function cheer(category) {
+    document.querySelector('.cheer')?.remove();
+    const el = document.createElement('div');
+    el.className = 'cheer';
+    el.setAttribute('role', 'status');
+    setCategory(el, category);
+    const dots = CHEER_DOTS.concat(CHEER_DOTS).map((colour, i) => {
+      const angle = (i / 12) * 360 + Math.random() * 20;
+      const distance = 60 + Math.random() * 40;
+      return `<span class="cheer-dot" style="--angle:${angle}deg;--distance:${distance}px;background:${colour}" aria-hidden="true"></span>`;
+    }).join('');
+    el.innerHTML = `${dots}<span class="cheer-text">Eet smakelijk!</span>`;
+    document.body.append(el);
+    setTimeout(() => el.remove(), 2800);
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;

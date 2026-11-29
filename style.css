@@ -175,6 +175,10 @@ button { font: inherit; color: inherit; }
 /* ---------- Arrows ---------- */
 
 .arrow {
+  /* pinned to the middle of the screen, so the arrows stay at the same height on every page */
+  align-self: start;
+  position: sticky;
+  top: calc(50vh - 26px);
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -582,6 +586,53 @@ a.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
   .page { padding-left: 20px; padding-right: 20px; }
   .step { gap: 10px; }
 }
+
+/* ---------- Easter egg: all steps done ---------- */
+
+.cheer {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(var(--chapters-height) + 32px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: cheer-out 0.4s ease-in 2.4s forwards;
+}
+.cheer-text {
+  position: relative;
+  display: block;
+  padding: 8px 22px 10px;
+  border-radius: 999px;
+  background: var(--base);
+  color: var(--on-base);
+  font-family: var(--hand);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(53, 30, 40, 0.25);
+  animation: cheer-pop 0.5s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.cheer-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: cheer-burst 0.9s ease-out 0.15s both;
+}
+@keyframes cheer-pop {
+  0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+@keyframes cheer-burst {
+  0% { transform: rotate(var(--angle)) translateX(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateX(var(--distance)) scale(0.4); opacity: 0; }
+}
+@keyframes cheer-out { to { opacity: 0; transform: translateX(-50%) translateY(10px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
